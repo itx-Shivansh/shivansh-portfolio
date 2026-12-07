@@ -49,13 +49,13 @@ export default function DebugHUD() {
         onMouseEnter={() => sound.playHover()}
         data-cursor="interactive"
         data-cursor-text="DEBUG"
-        className="group flex items-center gap-2.5 rounded-full border border-white/10 bg-[#0e0e11]/80 px-4 py-2 backdrop-blur-md transition-all duration-200 hover:border-[#F5B800]/50 hover:bg-black/90 shadow-xl"
+        className="group flex items-center gap-2.5 rounded-full border border-white/10 bg-[#0e0e11]/80 px-4 py-2 backdrop-blur-md transition-all duration-200 hover:border-accent-gold/50 hover:bg-black/90 shadow-xl"
       >
         <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
         <span className="font-mono text-xs font-bold tracking-wider text-white">
           DEBUG MODE
         </span>
-        <span className="font-mono text-xs font-semibold text-neutral-400 group-hover:text-[#F5B800]">
+        <span className="font-mono text-xs font-semibold text-neutral-400 group-hover:text-accent-gold">
           &gt;_
         </span>
       </button>

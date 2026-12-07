@@ -114,9 +114,9 @@ export default function ContactScene() {
           transition={{ duration: prefersReduced ? 0 : 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-wrap items-center justify-between gap-4"
         >
-          <div className="rounded-full border border-[#F5B800]/30 bg-surface-card px-4 py-1.5 flex items-center gap-2.5 shadow-lg">
-            <span className="w-2 h-2 rounded-full bg-[#F5B800] animate-pulse" />
-            <span className="font-mono text-xs font-bold text-[#F5B800] tracking-widest uppercase">
+          <div className="rounded-full border border-accent-gold/30 bg-surface-card px-4 py-1.5 flex items-center gap-2.5 shadow-lg">
+            <span className="w-2 h-2 rounded-full bg-accent-gold animate-pulse" />
+            <span className="font-mono text-xs font-bold text-accent-gold tracking-widest uppercase">
               Contact
             </span>
           </div>
@@ -129,7 +129,7 @@ export default function ContactScene() {
             onMouseEnter={() => sound.playHover()}
             whileHover={prefersReduced ? {} : { scale: 1.03 }}
             whileTap={prefersReduced ? {} : { scale: 0.97 }}
-            className="font-mono text-xs font-semibold text-[#F5B800] hover:underline flex items-center gap-2"
+            className="font-mono text-xs font-semibold text-accent-gold hover:underline flex items-center gap-2"
           >
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             <span>[ SYSTEM : TERMINAL_READY ]</span>
@@ -144,7 +144,7 @@ export default function ContactScene() {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.25 }}
-              className="overflow-hidden rounded-2xl border border-[#F5B800]/40 bg-[#07080c] p-5 sm:p-6 shadow-[0_0_30px_rgba(245,184,0,0.15)] font-mono text-xs space-y-3"
+              className="overflow-hidden rounded-2xl border border-accent-gold/40 bg-[#07080c] p-5 sm:p-6 shadow-[0_0_30px_rgb(var(--color-accent-gold-rgb)/0.15)] font-mono text-xs space-y-3"
             >
               <div className="flex items-center justify-between border-b border-white/10 pb-2 text-neutral-400 text-[10px]">
                 <div className="flex items-center gap-1.5">
@@ -153,11 +153,11 @@ export default function ContactScene() {
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80 inline-block" />
                   <span className="ml-2 text-neutral-300 font-mono">bash — 80x24</span>
                 </div>
-                <span className="text-[#F5B800] font-semibold tracking-wider">● CONNECTED</span>
+                <span className="text-accent-gold font-semibold tracking-wider">● CONNECTED</span>
               </div>
               <div className="space-y-1.5 pt-1 text-xs">
                 <p className="text-white">
-                  <span className="text-[#F5B800] font-semibold">shivansh@dtu</span>:
+                  <span className="text-accent-gold font-semibold">shivansh@dtu</span>:
                   <span className="text-blue-400">~</span>$ shivansh --status
                 </p>
                 <p className="text-emerald-400">● SYSTEM STATUS: ONLINE &amp; OPERATIONAL</p>
@@ -166,8 +166,8 @@ export default function ContactScene() {
                 <p className="text-neutral-400">Availability: {contact.availability}</p>
                 <p className="text-neutral-400">Direct Comms: {directEmail}</p>
                 <p className="text-white flex items-center gap-1 pt-1">
-                  <span className="text-[#F5B800] font-semibold">shivansh@dtu</span>:
-                  <span className="text-blue-400">~</span>$ <span className="animate-pulse text-[#F5B800]">▋</span>
+                  <span className="text-accent-gold font-semibold">shivansh@dtu</span>:
+                  <span className="text-blue-400">~</span>$ <span className="animate-pulse text-accent-gold">▋</span>
                 </p>
               </div>
             </motion.div>
@@ -187,13 +187,13 @@ export default function ContactScene() {
             {/* Dual-Color Big Headline */}
             <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight leading-[1.05]">
               <span className="block text-white">Let&apos;s Build</span>
-              <span className="block text-[#F5B800]">Something</span>
+              <span className="block text-accent-gold">Something</span>
               <span className="block text-white">Extraordinary.</span>
             </h2>
 
             {/* Subtitle */}
             <div className="flex items-center gap-3 text-neutral-300 text-sm md:text-base font-normal tracking-wide">
-              <span className="w-6 h-[2px] bg-[#F5B800] rounded-full inline-block" />
+              <span className="w-6 h-[2px] bg-accent-gold rounded-full inline-block" />
               <p>Open to Software Development, AI, and Full-Stack Internship Opportunities.</p>
             </div>
 
@@ -201,24 +201,24 @@ export default function ContactScene() {
             <SpotlightCard
               spotlightColor="rgba(245, 184, 0, 0.16)"
               borderColor="rgba(245, 184, 0, 0.5)"
-              className="p-5 shadow-2xl border-[#F5B800]/40"
+              className="p-5 shadow-2xl border-accent-gold/40"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-4 min-w-0">
-                  <div className="w-12 h-12 rounded-full bg-[#1c180e] border border-[#F5B800]/40 flex items-center justify-center text-[#F5B800] shrink-0">
+                  <div className="w-12 h-12 rounded-full bg-[#1c180e] border border-accent-gold/40 flex items-center justify-center text-accent-gold shrink-0">
                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                     </svg>
                   </div>
                   <div className="space-y-0.5 min-w-0">
-                    <span className="font-mono text-[10px] font-bold text-[#F5B800] tracking-widest uppercase">
+                    <span className="font-mono text-[10px] font-bold text-accent-gold tracking-widest uppercase">
                       DIRECT EMAIL
                     </span>
                     <a
                       href={`mailto:${directEmail}`}
                       onClick={() => sound.playClick()}
                       onMouseEnter={() => sound.playHover()}
-                      className="block font-display font-bold text-white hover:text-[#F5B800] transition-colors min-w-0 break-all"
+                      className="block font-display font-bold text-white hover:text-accent-gold transition-colors min-w-0 break-all"
                       style={{ fontSize: 'clamp(0.95rem, 4.6vw, 1.25rem)', overflowWrap: 'anywhere' }}
                     >
                       {directEmail}
@@ -245,7 +245,7 @@ export default function ContactScene() {
                       {copiedEmail ? '✓ COPIED' : 'COPY EMAIL'}
                     </motion.span>
                   </AnimatePresence>
-                  <svg className="w-3.5 h-3.5 text-[#F5B800]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <svg className="w-3.5 h-3.5 text-accent-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                   </svg>
                 </motion.button>
@@ -254,7 +254,7 @@ export default function ContactScene() {
 
             {/* Connect & Network Buttons */}
             <div className="space-y-3 pt-2">
-              <span className="font-mono text-[10px] font-bold text-[#F5B800] tracking-widest uppercase block">
+              <span className="font-mono text-[10px] font-bold text-accent-gold tracking-widest uppercase block">
                 CONNECT &amp; NETWORK
               </span>
               <div className="flex flex-wrap items-center gap-4">
@@ -267,13 +267,13 @@ export default function ContactScene() {
                   whileHover={prefersReduced ? {} : { y: -3 }}
                   whileTap={prefersReduced ? {} : { scale: 0.97 }}
                   transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-                  className="rounded-xl border border-white/10 bg-surface-card hover:bg-surface-card-hover px-6 py-3 text-xs font-semibold text-white transition-colors hover:border-[#F5B800]/60 hover:text-[#F5B800] flex items-center gap-3 shadow-lg"
+                  className="rounded-xl border border-white/10 bg-surface-card hover:bg-surface-card-hover px-6 py-3 text-xs font-semibold text-white transition-colors hover:border-accent-gold/60 hover:text-accent-gold flex items-center gap-3 shadow-lg"
                 >
-                  <svg className="w-4 h-4 fill-current text-[#F5B800]" viewBox="0 0 24 24">
+                  <svg className="w-4 h-4 fill-current text-accent-gold" viewBox="0 0 24 24">
                     <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
                   </svg>
                   <span>LinkedIn</span>
-                  <span className="text-[#F5B800] font-bold">↗</span>
+                  <span className="text-accent-gold font-bold">↗</span>
                 </motion.a>
 
                 <motion.a
@@ -285,15 +285,15 @@ export default function ContactScene() {
                   whileHover={prefersReduced ? {} : { y: -3 }}
                   whileTap={prefersReduced ? {} : { scale: 0.97 }}
                   transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-                  className="rounded-xl border border-white/10 bg-surface-card hover:bg-surface-card-hover px-6 py-3 text-xs font-semibold text-white transition-colors hover:border-[#F5B800]/60 hover:text-[#F5B800] flex items-center gap-3 shadow-lg"
+                  className="rounded-xl border border-white/10 bg-surface-card hover:bg-surface-card-hover px-6 py-3 text-xs font-semibold text-white transition-colors hover:border-accent-gold/60 hover:text-accent-gold flex items-center gap-3 shadow-lg"
                 >
-                  <svg className="w-4 h-4 stroke-current text-[#F5B800] fill-none" strokeWidth={2} viewBox="0 0 24 24">
+                  <svg className="w-4 h-4 stroke-current text-accent-gold fill-none" strokeWidth={2} viewBox="0 0 24 24">
                     <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
                     <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                     <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                   </svg>
                   <span>Instagram</span>
-                  <span className="text-[#F5B800] font-bold">↗</span>
+                  <span className="text-accent-gold font-bold">↗</span>
                 </motion.a>
 
                 <motion.a
@@ -305,13 +305,13 @@ export default function ContactScene() {
                   whileHover={prefersReduced ? {} : { y: -3 }}
                   whileTap={prefersReduced ? {} : { scale: 0.97 }}
                   transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-                  className="rounded-xl border border-white/10 bg-surface-card hover:bg-surface-card-hover px-6 py-3 text-xs font-semibold text-white transition-colors hover:border-[#F5B800]/60 hover:text-[#F5B800] flex items-center gap-3 shadow-lg"
+                  className="rounded-xl border border-white/10 bg-surface-card hover:bg-surface-card-hover px-6 py-3 text-xs font-semibold text-white transition-colors hover:border-accent-gold/60 hover:text-accent-gold flex items-center gap-3 shadow-lg"
                 >
-                  <svg className="w-4 h-4 fill-current text-[#F5B800]" viewBox="0 0 24 24">
+                  <svg className="w-4 h-4 fill-current text-accent-gold" viewBox="0 0 24 24">
                     <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
                   </svg>
                   <span>GitHub</span>
-                  <span className="text-[#F5B800] font-bold">↗</span>
+                  <span className="text-accent-gold font-bold">↗</span>
                 </motion.a>
               </div>
             </div>
@@ -333,7 +333,7 @@ export default function ContactScene() {
             >
               {formSubmitted ? (
                 <div className="flex flex-col items-center justify-center py-12 text-center space-y-4 animate-in fade-in duration-300">
-                  <div className="w-14 h-14 rounded-full bg-[#1c180e] border border-[#F5B800] flex items-center justify-center text-[#F5B800] text-2xl shadow-[0_0_20px_#F5B800]">
+                  <div className="w-14 h-14 rounded-full bg-[#1c180e] border border-accent-gold flex items-center justify-center text-accent-gold text-2xl shadow-[0_0_20px_rgb(var(--color-accent-gold-rgb)/1)]">
                     ✓
                   </div>
                   <h3 className="font-display text-xl font-bold text-white">
@@ -341,14 +341,14 @@ export default function ContactScene() {
                   </h3>
                   <p className="text-xs text-neutral-300 max-w-xs leading-relaxed">
                     Thank you for reaching out. I&apos;ll get back to you directly at{' '}
-                    <span className="text-[#F5B800] font-bold">{formData.email}</span> soon.
+                    <span className="text-accent-gold font-bold">{formData.email}</span> soon.
                   </p>
                   <button
                     onClick={() => {
                       setFormSubmitted(false)
                       setFormData({ name: '', email: '', message: '' })
                     }}
-                    className="font-mono text-xs text-[#F5B800] underline pt-2"
+                    className="font-mono text-xs text-accent-gold underline pt-2"
                   >
                     Send another message
                   </button>
@@ -356,7 +356,7 @@ export default function ContactScene() {
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div className="flex items-center gap-3 border-b border-white/10 pb-4">
-                    <div className="w-10 h-10 rounded-xl bg-[#1c180e] border border-[#F5B800]/40 flex items-center justify-center text-[#F5B800] shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-[#1c180e] border border-accent-gold/40 flex items-center justify-center text-accent-gold shrink-0">
                       <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                         <path strokeLinecap="round" strokeLinejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
                       </svg>
@@ -379,7 +379,7 @@ export default function ContactScene() {
 
                   {/* Name Input */}
                   <div className="space-y-1.5">
-                    <label htmlFor="name" className="font-mono text-[10px] font-bold text-[#F5B800] tracking-widest uppercase block">
+                    <label htmlFor="name" className="font-mono text-[10px] font-bold text-accent-gold tracking-widest uppercase block">
                       YOUR NAME
                     </label>
                     <div className="relative flex items-center">
@@ -393,14 +393,14 @@ export default function ContactScene() {
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="Your Name"
-                        className="w-full rounded-xl border border-white/10 bg-[#121215] pl-10 pr-4 py-3 text-xs text-white placeholder:text-neutral-500 focus:border-[#F5B800] focus:outline-none transition-colors"
+                        className="w-full rounded-xl border border-white/10 bg-[#121215] pl-10 pr-4 py-3 text-xs text-white placeholder:text-neutral-500 focus:border-accent-gold focus:outline-none transition-colors"
                       />
                     </div>
                   </div>
 
                   {/* Email Input */}
                   <div className="space-y-1.5">
-                    <label htmlFor="email" className="font-mono text-[10px] font-bold text-[#F5B800] tracking-widest uppercase block">
+                    <label htmlFor="email" className="font-mono text-[10px] font-bold text-accent-gold tracking-widest uppercase block">
                       EMAIL ADDRESS
                     </label>
                     <div className="relative flex items-center">
@@ -414,14 +414,14 @@ export default function ContactScene() {
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                         placeholder="name@domain.com"
-                        className="w-full rounded-xl border border-white/10 bg-[#121215] pl-10 pr-4 py-3 text-xs text-white placeholder:text-neutral-500 focus:border-[#F5B800] focus:outline-none transition-colors"
+                        className="w-full rounded-xl border border-white/10 bg-[#121215] pl-10 pr-4 py-3 text-xs text-white placeholder:text-neutral-500 focus:border-accent-gold focus:outline-none transition-colors"
                       />
                     </div>
                   </div>
 
                   {/* Message Input */}
                   <div className="space-y-1.5">
-                    <label htmlFor="message" className="font-mono text-[10px] font-bold text-[#F5B800] tracking-widest uppercase block">
+                    <label htmlFor="message" className="font-mono text-[10px] font-bold text-accent-gold tracking-widest uppercase block">
                       MESSAGE
                     </label>
                     <div className="relative">
@@ -435,7 +435,7 @@ export default function ContactScene() {
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                         placeholder="Tell me about your project, idea, or opportunity..."
-                        className="w-full rounded-xl border border-white/10 bg-[#121215] pl-10 pr-4 py-3 text-xs text-white placeholder:text-neutral-500 focus:border-[#F5B800] focus:outline-none transition-colors resize-none"
+                        className="w-full rounded-xl border border-white/10 bg-[#121215] pl-10 pr-4 py-3 text-xs text-white placeholder:text-neutral-500 focus:border-accent-gold focus:outline-none transition-colors resize-none"
                       />
                     </div>
                   </div>
@@ -448,7 +448,7 @@ export default function ContactScene() {
                     whileHover={prefersReduced ? {} : { scale: 1.01 }}
                     whileTap={prefersReduced ? {} : { scale: 0.98 }}
                     transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-                    className="w-full rounded-2xl bg-[#F5B800] hover:brightness-110 disabled:opacity-50 py-3.5 px-6 font-mono text-xs font-extrabold text-black tracking-wider shadow-lg transition-all flex items-center justify-center gap-2"
+                    className="w-full rounded-2xl bg-accent-gold hover:brightness-110 disabled:opacity-50 py-3.5 px-6 font-mono text-xs font-extrabold text-black tracking-wider shadow-lg transition-all flex items-center justify-center gap-2"
                   >
                     {isSubmitting ? (
                       <>

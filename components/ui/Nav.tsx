@@ -61,7 +61,7 @@ export function NavRail() {
               <button
                 onClick={() => handleNavClick(item.targetSection)}
                 onMouseEnter={() => sound.playHover()}
-                className="group flex items-center py-2 text-xs font-mono tracking-widest uppercase transition-colors duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#F5B800] rounded-sm"
+                className="group flex items-center py-2 text-xs font-mono tracking-widest uppercase transition-colors duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-gold rounded-sm"
                 aria-label={`Jump to ${item.label} section`}
               >
                 {/* Horizontal Indicator Line Container */}
@@ -69,7 +69,7 @@ export function NavRail() {
                   {isActive ? (
                     <motion.span
                       layoutId="navRailActiveLine"
-                      className="absolute inset-y-0 left-0 h-[2px] w-16 rounded-full bg-[#F5B800] shadow-[0_0_8px_rgba(245,184,0,0.5)]"
+                      className="absolute inset-y-0 left-0 h-[2px] w-16 rounded-full bg-accent-gold shadow-[0_0_8px_rgb(var(--color-accent-gold-rgb)/0.5)]"
                       transition={
                         prefersReduced
                           ? { duration: 0 }
@@ -85,7 +85,7 @@ export function NavRail() {
                   className={clsx(
                     'transition-colors duration-300',
                     isActive
-                      ? 'text-[#F5B800] font-bold'
+                      ? 'text-accent-gold font-bold'
                       : 'text-neutral-400 group-hover:text-white'
                   )}
                 >
@@ -120,15 +120,15 @@ export default function Nav() {
     <>
       {/* ── Top-Right Header Status Info Bar ────────────────────────────── */}
       <div className="fixed top-6 right-8 z-40 hidden md:flex items-center gap-6 font-mono text-[11px] font-semibold tracking-wider pointer-events-auto select-none">
-        <div className="flex items-center gap-2 text-[#F5B800]">
+        <div className="flex items-center gap-2 text-accent-gold">
           <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
             <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
           </svg>
           <span>DELHI, INDIA</span>
         </div>
 
-        <div className="flex items-center gap-2 text-[#F5B800]">
-          <span className="w-2 h-2 rounded-full bg-[#F5B800] animate-pulse" />
+        <div className="flex items-center gap-2 text-accent-gold">
+          <span className="w-2 h-2 rounded-full bg-accent-gold animate-pulse" />
           <span>AVAILABLE FOR OPPORTUNITIES</span>
         </div>
       </div>
@@ -145,13 +145,13 @@ export default function Nav() {
             <button
               key={item.id}
               onClick={() => handleNavClick(item.targetSection)}
-              className="relative min-w-[48px] min-h-[44px] px-3.5 py-2 rounded-full flex flex-col items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#F5B800]"
+              className="relative min-w-[48px] min-h-[44px] px-3.5 py-2 rounded-full flex flex-col items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-gold"
               aria-label={`Navigate to ${item.label}`}
             >
               {isActive && (
                 <motion.span
                   layoutId="mobileNavActivePill"
-                  className="absolute inset-0 rounded-full bg-[#1c180e] border border-[#F5B800]/50 shadow-[0_0_10px_rgba(245,184,0,0.2)]"
+                  className="absolute inset-0 rounded-full bg-[#1c180e] border border-accent-gold/50 shadow-[0_0_10px_rgb(var(--color-accent-gold-rgb)/0.2)]"
                   transition={
                     prefersReduced
                       ? { duration: 0 }
@@ -162,7 +162,7 @@ export default function Nav() {
               <span
                 className={clsx(
                   'relative z-10 text-[10px] font-mono tracking-tight uppercase transition-colors',
-                  isActive ? 'text-[#F5B800] font-bold' : 'text-neutral-400 hover:text-white'
+                  isActive ? 'text-accent-gold font-bold' : 'text-neutral-400 hover:text-white'
                 )}
               >
                 {item.label}

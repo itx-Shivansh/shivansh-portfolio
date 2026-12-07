@@ -1,32 +1,34 @@
-import { Syne, Inter, JetBrains_Mono } from 'next/font/google'
+import { Instrument_Serif, Inter, JetBrains_Mono } from 'next/font/google'
 
 /**
- * Display face: Syne
+ * Display / serif face: Instrument Serif
  *
- * Justification: Syne is a variable-weight geometric typeface designed with
- * a computational, experimental spirit. At large display sizes its letterforms
- * read as simultaneously technical and editorial — exactly the "AI-inspired,
- * cinematic" register this site needs. The variable weight axis (300–800) lets
- * us use ultra-light for atmosphere and heavy for impact within the same family,
- * removing the need for a third face.
+ * Editorial, humanist serif. Replaces Syne for the "quiet editorial,
+ * black and gold" direction (R1). Used for the name, section headings
+ * and project titles. Variable --font-serif is also registered as
+ * Tailwind font-serif; --font-display points to the same variable so all
+ * existing font-display classes keep working without a mass-rename.
  *
- * Google Fonts subsets: latin only — keeps the bundle minimal.
+ * Weight 400 only (Instrument Serif has no weight axis).
+ * Italic variant loaded for pull-quotes in later chunks.
  */
-export const displayFont = Syne({
+export const displayFont = Instrument_Serif({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-display',
+  weight: ['400'],
+  style: ['normal', 'italic'],
+  variable: '--font-serif',
   display: 'swap',
   preload: true,
 })
 
+// Alias: --font-display points to the same font so existing classes work.
+// We set both variables in layout.tsx via the same className.
+export const serifFont = displayFont
+
 /**
  * Body/UI face: Inter
  *
- * The definitive neutral grotesk. Zero readability friction at any size.
- * Its neutrality means it never competes with Syne — it simply serves.
- * Variable font axis available in newer Inter versions; we load the key
- * optical sizes to keep the bundle manageable.
+ * Neutral grotesk. Zero readability friction at any size.
  */
 export const bodyFont = Inter({
   subsets: ['latin'],

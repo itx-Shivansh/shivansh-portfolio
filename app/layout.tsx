@@ -4,7 +4,6 @@ import { displayFont, bodyFont, monoFont } from './fonts'
 import CursorSpotlight from '@/components/ui/CursorSpotlight'
 import Cursor from '@/components/ui/Cursor'
 import Nav from '@/components/ui/Nav'
-import Loader from '@/components/ui/Loader'
 import DebugHUD from '@/components/ui/DebugHUD'
 import SmoothScrollProvider from '@/components/providers/SmoothScrollProvider'
 import MainShell from '@/components/providers/MainShell'
@@ -61,13 +60,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable} bg-bg-base font-body text-text-primary antialiased`}
+      className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable} bg-bg-base font-body text-text-base antialiased`}
     >
-      <body className="min-h-screen bg-bg-base font-body text-text-primary antialiased selection:bg-accent-gold/20 selection:text-white">
+      <body className="min-h-screen bg-bg-base font-body text-text-base antialiased selection:bg-accent-gold/20 selection:text-white">
         {/* Skip to main content — accessibility */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[9999] focus:rounded focus:bg-[#F5B800] focus:px-4 focus:py-2 focus:text-black focus:font-mono focus:text-sm focus:font-bold"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[9999] focus:rounded focus:bg-accent-gold focus:px-4 focus:py-2 focus:text-black focus:font-mono focus:text-sm focus:font-bold"
         >
           Skip to main content
         </a>
@@ -83,7 +82,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
           {/* Global UI Overlays */}
           <TabTitleController />
-          <Loader />
           <Cursor />
           <Nav />
           <DebugHUD />

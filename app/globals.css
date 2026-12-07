@@ -12,7 +12,7 @@
     
     /* Border & Separator Tones */
     --color-border-subtle: rgba(255, 255, 255, 0.06);
-    --color-border-glow: rgba(245, 184, 0, 0.3);
+    --color-border-glow: rgb(var(--color-accent-gold-rgb) / 0.3);
 
     /* Text Palette */
     --color-text-primary: #f8fafc;
@@ -24,9 +24,24 @@
     --color-surface-card-hover: rgba(255, 255, 255, 0.04);
 
     /* Accent Palette - Gold to Gold-Dim */
+    /* Hex vars kept for spotlight/glow utilities that read them directly */
     --color-accent-gold: #F5B800;
     --color-accent-gold-dim: #A67C00;
-    --color-accent-glow: rgba(245, 184, 0, 0.15);
+    --color-accent-glow: rgb(var(--color-accent-gold-rgb) / 0.15);
+    /* RGB channel vars — required for Tailwind opacity modifiers (/20 /30 /40) */
+    --color-accent-gold-rgb: 245 184 0;
+    --color-accent-gold-dim-rgb: 166 124 0;
+
+    /* Semantic text tokens (editorial palette) */
+    --color-text: #EDE8DD;        /* warm off-white — body & headings */
+    --color-text-muted-editorial: #9A958A; /* secondary editorial muted */
+    --color-rule: rgba(237, 232, 221, 0.12); /* subtle section rule */
+
+    /* Font family alias: --font-display mirrors --font-serif so all
+       existing font-display Tailwind classes keep working after the
+       Syne → Instrument Serif swap. Next.js injects --font-serif via
+       the font variable class on <html>. */
+    --font-display: var(--font-serif);
 
     /* Easing Functions for CSS */
     --ease-cinematic: cubic-bezier(0.76, 0, 0.24, 1);
@@ -60,13 +75,13 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     background-color: rgb(var(--color-bg-base));
-    color: var(--color-text-primary);
+    color: var(--color-text);
   }
 
   body {
     font-family: var(--font-body), system-ui, sans-serif;
     background-color: rgb(var(--color-bg-base));
-    color: var(--color-text-primary);
+    color: var(--color-text);
     overflow-x: hidden;
   }
 }
@@ -134,11 +149,11 @@
 
   /* Ambient Glow & Accent Shadows */
   .glow-gold {
-    box-shadow: 0 0 35px -5px rgba(245, 184, 0, 0.3);
+    box-shadow: 0 0 35px -5px rgb(var(--color-accent-gold-rgb) / 0.3);
   }
 
   .glow-gold-dim {
-    box-shadow: 0 0 35px -5px rgba(166, 124, 0, 0.3);
+    box-shadow: 0 0 35px -5px rgb(var(--color-accent-gold-dim-rgb) / 0.3);
   }
 
   /* Technical Gridlines & Crosshair Markers */
@@ -156,7 +171,7 @@
 
   .text-mono-meta {
     font-family: var(--font-mono, monospace);
-    font-size: 0.65rem;
+    font-size: 0.75rem; /* raised from 0.65rem to 12px minimum */
     letter-spacing: 0.25em;
     color: rgba(255, 255, 255, 0.35);
     text-transform: uppercase;
@@ -169,7 +184,7 @@ section[id]:not(#hero) {
 }
 
 ::selection {
-  background: rgba(245, 184, 0, 0.25);
+  background: rgb(var(--color-accent-gold-rgb) / 0.25);
   color: #ffffff;
 }
 

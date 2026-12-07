@@ -43,7 +43,7 @@ export const useScrollStore = create<ScrollState>((set, get) => ({
   },
   selectedProject: null,
 
-  isLoaded: false,
+  isLoaded: true,
   isDebugOpen: false,
   cursorState: 'default',
   cursorText: null,

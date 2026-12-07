@@ -11,6 +11,7 @@ const config: Config = {
     extend: {
       fontFamily: {
         display: ['var(--font-display)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-serif)', 'Georgia', 'serif'],
         body: ['var(--font-body)', 'system-ui', 'sans-serif'],
         mono: ['var(--font-mono)', 'monospace'],
       },
@@ -29,13 +30,17 @@ const config: Config = {
           glow: 'var(--color-border-glow)',
         },
         accent: {
-          gold: 'var(--color-accent-gold)',
-          'gold-dim': 'var(--color-accent-gold-dim)',
+          // rgb() channel form — supports Tailwind opacity modifiers (/20 /30 /40 etc.)
+          gold: 'rgb(var(--color-accent-gold-rgb) / <alpha-value>)',
+          'gold-dim': 'rgb(var(--color-accent-gold-dim-rgb) / <alpha-value>)',
         },
         text: {
           primary: 'var(--color-text-primary)',
           secondary: 'var(--color-text-secondary)',
           muted: 'var(--color-text-muted)',
+          // Editorial semantic tokens
+          base: 'var(--color-text)',
+          'muted-ed': 'var(--color-text-muted-editorial)',
         },
       },
       transitionTimingFunction: {

@@ -57,10 +57,10 @@ export default function MainShell({ children }: { children: React.ReactNode }) {
               className="space-y-5 container-inline min-w-0"
             >
               {/* Badge Pill with Radar Ping */}
-              <motion.div variants={itemVariants} className="inline-flex items-center gap-2.5 rounded-full border border-[#F5B800]/40 bg-surface-card px-3.5 py-1 text-xs font-mono font-semibold text-[#F5B800] shadow-[0_0_15px_rgba(245,184,0,0.15)]">
+              <motion.div variants={itemVariants} className="inline-flex items-center gap-2.5 rounded-full border border-accent-gold/40 bg-surface-card px-3.5 py-1 text-xs font-mono font-semibold text-accent-gold shadow-[0_0_15px_rgb(var(--color-accent-gold-rgb)/0.15)]">
                 <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F5B800] opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#F5B800]" />
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-gold opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-gold" />
                 </span>
                 <span>ENGINEERING &amp; AI · DTU</span>
               </motion.div>
@@ -73,14 +73,14 @@ export default function MainShell({ children }: { children: React.ReactNode }) {
                 <span className="block text-white whitespace-nowrap transition-all duration-300 group-hover/name:text-neutral-100">
                   SHIVANSH
                 </span>
-                <span className="block text-[#F5B800] whitespace-nowrap transition-all duration-300 group-hover/name:drop-shadow-[0_0_25px_rgba(245,184,0,0.5)]">
+                <span className="block text-accent-gold whitespace-nowrap transition-all duration-300 group-hover/name:drop-shadow-[0_0_25px_rgb(var(--color-accent-gold-rgb)/0.5)]">
                   RAJ
                 </span>
               </motion.h1>
 
               {/* Role Line */}
               <motion.p variants={itemVariants} className="font-mono text-sm sm:text-base font-semibold text-neutral-200 tracking-wide flex items-center gap-2">
-                <span className="text-[#F5B800] font-bold">&gt;</span>
+                <span className="text-accent-gold font-bold">&gt;</span>
                 <span>Software Engineer &amp; AI Developer</span>
               </motion.p>
 
@@ -88,7 +88,7 @@ export default function MainShell({ children }: { children: React.ReactNode }) {
               <motion.div variants={itemVariants} className="space-y-3 pt-1 max-w-md">
                 <p className="text-sm font-medium text-neutral-300">
                   Building intelligent software solutions for{' '}
-                  <span className="text-[#F5B800] font-semibold underline decoration-[#F5B800]/40 underline-offset-4">real-world</span> impact.
+                  <span className="text-accent-gold font-semibold underline decoration-accent-gold/40 underline-offset-4">real-world</span> impact.
                 </p>
                 <p className="text-xs sm:text-sm text-neutral-400 font-normal leading-relaxed">
                   {identity.positioningStatement}
@@ -117,11 +117,11 @@ export default function MainShell({ children }: { children: React.ReactNode }) {
                   whileHover={prefersReduced ? {} : { scale: 1.03 }}
                   whileTap={prefersReduced ? {} : { scale: 0.98 }}
                   transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-                  className="px-5 py-2.5 rounded-xl border border-white/20 bg-surface-card hover:bg-surface-card-hover text-white font-mono text-xs font-medium transition-colors hover:border-[#F5B800]/50 hover:text-[#F5B800] flex items-center gap-2 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5B800]"
+                  className="px-5 py-2.5 rounded-xl border border-white/20 bg-surface-card hover:bg-surface-card-hover text-white font-mono text-xs font-medium transition-colors hover:border-accent-gold/50 hover:text-accent-gold flex items-center gap-2 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-gold"
                   aria-label="Download Resume PDF"
                 >
                   <span>RESUME</span>
-                  <svg className="w-3.5 h-3.5 text-[#F5B800]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <svg className="w-3.5 h-3.5 text-accent-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                   </svg>
                 </motion.a>
@@ -135,7 +135,7 @@ export default function MainShell({ children }: { children: React.ReactNode }) {
                   whileHover={prefersReduced ? {} : { scale: 1.03 }}
                   whileTap={prefersReduced ? {} : { scale: 0.98 }}
                   transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-                  className="px-5 py-2.5 rounded-xl bg-[#F5B800] hover:bg-[#e0a700] text-black font-mono text-xs font-bold transition-colors shadow-md hover:shadow-[#F5B800]/25 flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  className="px-5 py-2.5 rounded-xl bg-accent-gold hover:bg-[#e0a700] text-black font-mono text-xs font-bold transition-colors shadow-md hover:shadow-accent-gold/25 flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                   aria-label="Jump to Contact section"
                 >
                   <span>GET IN TOUCH</span>
@@ -153,10 +153,10 @@ export default function MainShell({ children }: { children: React.ReactNode }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   onMouseEnter={() => sound.playHover()}
-                  whileHover={prefersReduced ? {} : { y: -3, color: '#F5B800' }}
+                  whileHover={prefersReduced ? {} : { y: -3, color: 'rgb(var(--color-accent-gold-rgb))' }}
                   whileTap={prefersReduced ? {} : { scale: 0.92 }}
                   transition={{ type: 'spring', stiffness: 400, damping: 20 }}
-                  className="hover:text-[#F5B800] transition-colors p-1 rounded-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#F5B800]"
+                  className="hover:text-accent-gold transition-colors p-1 rounded-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-gold"
                   aria-label="GitHub Profile"
                 >
                   <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
@@ -170,10 +170,10 @@ export default function MainShell({ children }: { children: React.ReactNode }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   onMouseEnter={() => sound.playHover()}
-                  whileHover={prefersReduced ? {} : { y: -3, color: '#F5B800' }}
+                  whileHover={prefersReduced ? {} : { y: -3, color: 'rgb(var(--color-accent-gold-rgb))' }}
                   whileTap={prefersReduced ? {} : { scale: 0.92 }}
                   transition={{ type: 'spring', stiffness: 400, damping: 20 }}
-                  className="hover:text-[#F5B800] transition-colors p-1 rounded-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#F5B800]"
+                  className="hover:text-accent-gold transition-colors p-1 rounded-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-gold"
                   aria-label="LinkedIn Profile"
                 >
                   <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
@@ -187,10 +187,10 @@ export default function MainShell({ children }: { children: React.ReactNode }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   onMouseEnter={() => sound.playHover()}
-                  whileHover={prefersReduced ? {} : { y: -3, color: '#F5B800' }}
+                  whileHover={prefersReduced ? {} : { y: -3, color: 'rgb(var(--color-accent-gold-rgb))' }}
                   whileTap={prefersReduced ? {} : { scale: 0.92 }}
                   transition={{ type: 'spring', stiffness: 400, damping: 20 }}
-                  className="hover:text-[#F5B800] transition-colors p-1 rounded-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#F5B800]"
+                  className="hover:text-accent-gold transition-colors p-1 rounded-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-gold"
                   aria-label="Instagram Profile"
                 >
                   <svg className="w-5 h-5 fill-none stroke-current" strokeWidth={2} viewBox="0 0 24 24">
@@ -204,10 +204,10 @@ export default function MainShell({ children }: { children: React.ReactNode }) {
                 <motion.a
                   href={`mailto:${contact.email}`}
                   onMouseEnter={() => sound.playHover()}
-                  whileHover={prefersReduced ? {} : { y: -3, color: '#F5B800' }}
+                  whileHover={prefersReduced ? {} : { y: -3, color: 'rgb(var(--color-accent-gold-rgb))' }}
                   whileTap={prefersReduced ? {} : { scale: 0.92 }}
                   transition={{ type: 'spring', stiffness: 400, damping: 20 }}
-                  className="hover:text-[#F5B800] transition-colors p-1 rounded-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#F5B800]"
+                  className="hover:text-accent-gold transition-colors p-1 rounded-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-gold"
                   aria-label="Send Email"
                 >
                   <svg className="w-5 h-5 fill-none stroke-current" strokeWidth={2} viewBox="0 0 24 24">

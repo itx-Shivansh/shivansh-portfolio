@@ -203,7 +203,7 @@ export default function ProjectDetailOverlay({ project, onClose }: ProjectDetail
         {/* Top Header Bar */}
         <div className="flex items-center justify-between border-b border-white/10 pb-6">
           <div className="flex items-center gap-3">
-            <span className="rounded-full border border-[#F5B800]/40 bg-[#1c180e] px-4 py-1 font-mono text-xs font-bold text-[#F5B800] shadow-md">
+            <span className="rounded-full border border-accent-gold/40 bg-[#1c180e] px-4 py-1 font-mono text-xs font-bold text-accent-gold shadow-md">
               {project.role}
             </span>
           </div>
@@ -212,7 +212,7 @@ export default function ProjectDetailOverlay({ project, onClose }: ProjectDetail
             onClick={handleClose}
             data-cursor="interactive"
             data-cursor-text="CLOSE"
-            className="group flex items-center gap-2 rounded-full border border-white/10 bg-[#121215] px-4 py-2 text-xs font-semibold text-neutral-300 transition-all duration-200 hover:border-[#F5B800]/60 hover:text-white"
+            className="group flex items-center gap-2 rounded-full border border-white/10 bg-[#121215] px-4 py-2 text-xs font-semibold text-neutral-300 transition-all duration-200 hover:border-accent-gold/60 hover:text-white"
           >
             <span>Close</span>
             <span className="rounded bg-black/60 px-1.5 py-0.5 text-[10px] font-mono text-neutral-400">
@@ -229,14 +229,14 @@ export default function ProjectDetailOverlay({ project, onClose }: ProjectDetail
           >
             {project.title}
           </h2>
-          <p className="font-display text-lg sm:text-xl font-normal text-[#F5B800]">
+          <p className="font-display text-lg sm:text-xl font-normal text-accent-gold">
             {project.hook}
           </p>
         </div>
 
         {/* Tech Stack Pills */}
         <div className="space-y-3">
-          <p className="font-mono text-xs font-bold text-[#F5B800] tracking-widest uppercase">TECHNOLOGY STACK</p>
+          <p className="font-mono text-xs font-bold text-accent-gold tracking-widest uppercase">TECHNOLOGY STACK</p>
           <div className="flex flex-wrap gap-2.5">
             {project.technologies.map((tech, idx) => (
               <span
@@ -261,10 +261,10 @@ export default function ProjectDetailOverlay({ project, onClose }: ProjectDetail
                 {project.capabilities.map((cap, idx) => (
                   <div
                     key={idx}
-                    className="group rounded-2xl border border-white/10 bg-[#121215]/80 p-5 transition-all duration-300 hover:border-[#F5B800]/50 hover:bg-[#1a1710]/50"
+                    className="group rounded-2xl border border-white/10 bg-[#121215]/80 p-5 transition-all duration-300 hover:border-accent-gold/50 hover:bg-[#1a1710]/50"
                   >
                     <div className="flex items-start gap-2.5 mb-2">
-                      <span className="font-mono text-xs text-[#F5B800] mt-0.5 select-none">
+                      <span className="font-mono text-xs text-accent-gold mt-0.5 select-none">
                         {cap.icon}
                       </span>
                       <h4 className="font-display text-base font-bold text-white leading-tight">
@@ -278,7 +278,7 @@ export default function ProjectDetailOverlay({ project, onClose }: ProjectDetail
                       {cap.keyConcepts.map((concept, i) => (
                         <span
                           key={i}
-                          className="font-mono text-[10px] tracking-wider text-[#F5B800] uppercase px-2 py-0.5 rounded bg-[#1c180e] border border-[#F5B800]/30"
+                          className="font-mono text-[10px] tracking-wider text-accent-gold uppercase px-2 py-0.5 rounded bg-[#1c180e] border border-accent-gold/30"
                         >
                           {concept}
                         </span>
@@ -297,7 +297,7 @@ export default function ProjectDetailOverlay({ project, onClose }: ProjectDetail
               <ul className="space-y-2.5">
                 {project.architectureHighlights.map((highlight, idx) => (
                   <li key={idx} className="flex items-start gap-3 text-xs sm:text-sm text-neutral-300">
-                    <span className="mt-1.5 w-2 h-2 rounded-full bg-[#F5B800] shrink-0" />
+                    <span className="mt-1.5 w-2 h-2 rounded-full bg-accent-gold shrink-0" />
                     <span>{highlight}</span>
                   </li>
                 ))}
@@ -312,7 +312,7 @@ export default function ProjectDetailOverlay({ project, onClose }: ProjectDetail
             <ul className="space-y-3">
               {project.highlights.map((highlight, idx) => (
                 <li key={idx} className="flex items-start gap-3 text-xs sm:text-sm text-neutral-300">
-                  <span className="mt-1.5 w-2 h-2 rounded-full bg-[#F5B800] shrink-0" />
+                  <span className="mt-1.5 w-2 h-2 rounded-full bg-accent-gold shrink-0" />
                   <span>{highlight}</span>
                 </li>
               ))}
@@ -330,10 +330,10 @@ export default function ProjectDetailOverlay({ project, onClose }: ProjectDetail
               href={project.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-[#121215] px-6 py-3.5 text-xs font-semibold text-white transition-all duration-200 hover:border-[#F5B800]/60 hover:text-[#F5B800] shadow-lg"
+              className="group inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-[#121215] px-6 py-3.5 text-xs font-semibold text-white transition-all duration-200 hover:border-accent-gold/60 hover:text-accent-gold shadow-lg"
             >
               <span>GitHub Repository</span>
-              <span className="text-[#F5B800] font-bold transition-transform group-hover:translate-x-1">
+              <span className="text-accent-gold font-bold transition-transform group-hover:translate-x-1">
                 ↗
               </span>
             </a>
@@ -344,7 +344,7 @@ export default function ProjectDetailOverlay({ project, onClose }: ProjectDetail
               href={project.links.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-2xl bg-[#F5B800] hover:brightness-110 px-7 py-3.5 text-xs font-mono font-extrabold text-black transition-all shadow-lg hover:scale-[1.02]"
+              className="group inline-flex items-center gap-2 rounded-2xl bg-accent-gold hover:brightness-110 px-7 py-3.5 text-xs font-mono font-extrabold text-black transition-all shadow-lg hover:scale-[1.02]"
             >
               <span>Visit Live Demo</span>
               <span className="transition-transform group-hover:translate-x-1">
