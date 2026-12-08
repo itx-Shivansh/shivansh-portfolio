@@ -16,16 +16,16 @@ export const contact: Contact = {
   availability: 'Open to Software Development, AI, and Full-Stack Internship Opportunities.',
   socials: [
     {
+      label: 'GitHub',
+      url: 'https://github.com/itx-Shivansh',
+    },
+    {
       label: 'LinkedIn',
       url: 'https://www.linkedin.com/in/shivansh-raj-429733229/',
     },
     {
       label: 'Instagram',
       url: 'https://www.instagram.com/only.shivanshhh/',
-    },
-    {
-      label: 'GitHub',
-      url: 'https://github.com/itx-Shivansh',
     },
   ],
 }

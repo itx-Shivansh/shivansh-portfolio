@@ -1,5 +1,6 @@
 'use client'
 
+import { identity } from '@/content/identity'
 import { SectionId } from '@/lib/constants'
 import { useScrollStore } from '@/lib/scrollStore'
 import { sound } from '@/lib/sound'
@@ -37,9 +38,9 @@ export const NAV_ITEMS: NavRailItem[] = [
 
 /**
  * Desktop Nav Rail:
- * Clean, minimal editorial nav with an expanding indicator line.
- * Active item: gold text and 64px line.
- * Inactive items: muted text and 32px line, expands to 64px and white on hover.
+ * Editorial nav in Inter, with an expanding indicator line.
+ * Active item: gold text and 64px gold line.
+ * Inactive items: muted text and 32px line, expands to 64px and off-white on hover.
  */
 export function NavRail() {
   const { activeSection, scrollToSection } = useScrollStore()
@@ -61,7 +62,7 @@ export function NavRail() {
               <button
                 onClick={() => handleNavClick(item.targetSection)}
                 onMouseEnter={() => sound.playHover()}
-                className="group flex items-center py-2 text-xs font-mono tracking-widest uppercase transition-colors duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-gold rounded-sm"
+                className="group flex items-center py-2 text-sm transition-colors duration-300 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-gold rounded-sm"
                 aria-label={`Jump to ${item.label} section`}
               >
                 {/* Horizontal Indicator Line Container */}
@@ -69,7 +70,7 @@ export function NavRail() {
                   {isActive ? (
                     <motion.span
                       layoutId="navRailActiveLine"
-                      className="absolute inset-y-0 left-0 h-[2px] w-16 rounded-full bg-accent-gold shadow-[0_0_8px_rgb(var(--color-accent-gold-rgb)/0.5)]"
+                      className="absolute inset-y-0 left-0 h-[2px] w-16 rounded-full bg-accent-gold"
                       transition={
                         prefersReduced
                           ? { duration: 0 }
@@ -77,7 +78,7 @@ export function NavRail() {
                       }
                     />
                   ) : (
-                    <span className="h-[2px] w-8 rounded-full bg-neutral-600 transition-all duration-300 ease-out group-hover:w-16 group-hover:bg-neutral-200" />
+                    <span className="h-[2px] w-8 rounded-full bg-neutral-700 transition-all duration-300 ease-out group-hover:w-16 group-hover:bg-neutral-300" />
                   )}
                 </span>
                 {/* Label */}
@@ -85,8 +86,8 @@ export function NavRail() {
                   className={clsx(
                     'transition-colors duration-300',
                     isActive
-                      ? 'text-accent-gold font-bold'
-                      : 'text-neutral-400 group-hover:text-white'
+                      ? 'text-accent-gold'
+                      : 'text-neutral-400 group-hover:text-neutral-100'
                   )}
                 >
                   {item.label}
@@ -118,25 +119,16 @@ export default function Nav() {
 
   return (
     <>
-      {/* ── Top-Right Header Status Info Bar ────────────────────────────── */}
-      <div className="fixed top-6 right-8 z-40 hidden md:flex items-center gap-6 font-mono text-[11px] font-semibold tracking-wider pointer-events-auto select-none">
-        <div className="flex items-center gap-2 text-accent-gold">
-          <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
-          </svg>
-          <span>DELHI, INDIA</span>
-        </div>
-
-        <div className="flex items-center gap-2 text-accent-gold">
-          <span className="w-2 h-2 rounded-full bg-accent-gold animate-pulse" />
-          <span>AVAILABLE FOR OPPORTUNITIES</span>
-        </div>
+      {/* ── Top-Right Status Bar (plain, muted, no pulse) ───────────────── */}
+      <div className="fixed top-6 right-8 z-40 hidden md:flex items-center gap-6 text-[13px] tracking-wide text-neutral-400 pointer-events-auto select-none">
+        <span>{identity.status.location}</span>
+        <span>{identity.status.availability}</span>
       </div>
 
       {/* ── Mobile Floating Bottom Dock Bar ─────────────────────────────── */}
       <nav
         aria-label="Mobile navigation"
-        className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex lg:hidden items-center gap-1 p-1.5 bg-[#0c0c0e]/90 backdrop-blur-xl border border-white/15 rounded-full shadow-2xl pointer-events-auto select-none max-w-[92vw]"
+        className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex lg:hidden items-center gap-1 p-1.5 bg-[#0c0c0e]/90 backdrop-blur-xl border border-white/15 rounded-full pointer-events-auto select-none max-w-[92vw]"
       >
         {NAV_ITEMS.map((item) => {
           const isActive = activeSection === item.targetSection
@@ -151,7 +143,7 @@ export default function Nav() {
               {isActive && (
                 <motion.span
                   layoutId="mobileNavActivePill"
-                  className="absolute inset-0 rounded-full bg-[#1c180e] border border-accent-gold/50 shadow-[0_0_10px_rgb(var(--color-accent-gold-rgb)/0.2)]"
+                  className="absolute inset-0 rounded-full bg-[#1c180e] border border-accent-gold/50"
                   transition={
                     prefersReduced
                       ? { duration: 0 }
@@ -161,7 +153,7 @@ export default function Nav() {
               )}
               <span
                 className={clsx(
-                  'relative z-10 text-[10px] font-mono tracking-tight uppercase transition-colors',
+                  'relative z-10 text-xs font-mono tracking-tight uppercase transition-colors',
                   isActive ? 'text-accent-gold font-bold' : 'text-neutral-400 hover:text-white'
                 )}
               >
