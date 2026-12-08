@@ -4,7 +4,9 @@
 - **Name:** Shivansh Raj Portfolio (`shivansh-portfolio`)
 - **Subject:** Shivansh Raj — Software Engineer, AI Developer, and Full-Stack builder at Delhi Technological University (DTU, B.Tech AE 2024–2028).
 - **Architecture:** Next.js 14 App Router single-page portfolio. Undergoing a multi-chunk redesign towards a minimal, dark gold-and-black aesthetic with a fixed left column and scrolling right column.
-- **Current State:** Functional, builds cleanly (`next build` succeeds with 0 errors/warnings). Branch: `redesign-gold-minimal`.
+- **Current State:** Functional, builds cleanly (`next build` succeeds with 0 errors/warnings). Branch: `redesign-editorial` (branched from `redesign-gold-minimal`).
+- **Redesign Direction:** "Quiet editorial, black and gold" — Instrument Serif display face, gold used sparingly, fewer boxes, no terminal theme.
+- **Superseded notes:** `Loader.tsx` deleted in R1; `docs/` folder no longer exists; `public/resume.pdf` exists; display font is Instrument Serif (Syne removed). Old chunk logs stay as history.
 
 ## Tech Stack
 - **Framework:** Next.js `14.2.35` (App Router)
@@ -160,6 +162,20 @@ Project_Shivansh/
 8. **Chunk 8 (Done):** Mobile polish (photo frame offset, email clamp & break, loader mobile sizing), gated DebugHUD (`NODE_ENV`), loader session storage & reduced-motion skip, metadataBase & dynamic opengraph-image, single-column skills grid refinement, accessibility skip link & single h1 & semantic footer, Lighthouse audit (Perf 85, A11y 96, Best Practices 100, SEO 100), updated README.
 9. **Chunk 9 (Done):** Project Preview video per project in detail modal, real GitHub links on modal and project cards, clean removal of legacy media grid & placeholders, hidden inactive live demo buttons.
 9c. **Chunk 9c (Done):** Fix preview video error state in dev mode (React 18 Strict Mode cleanup collision). Verified in both `next dev` and `next start`.
+
+## Redesign R1-R6
+Direction: quiet editorial, black and gold. Gold is an accent only (one word in the name, active nav, thin rules, hover states, the primary button). Instrument Serif for the name, headings and project titles; Inter for body; mono only for years and tags, never under 12px. Fewer boxes: whitespace and thin rules separate sections, cards are for projects only. No terminal or system theme, no fake status text. Copy must be specific and true; never invent metrics, testimonials or links. Projects are the centrepiece with preview media. Skills are grouped plain text with no self-rated levels.
+
+Roadmap:
+- R1 foundations: DONE (48b4535). Tokens, Instrument Serif, loader removed.
+- R1b verification, audits, doc reconcile, housekeeping: this task.
+- R2 identity: left column, nav, positioning line, availability line. Copy comes from the owner.
+- R3 projects as the centrepiece: preview media in cards (video plays on hover), modal becomes a case-study layout.
+- R4 About and education: remove the stats bar, the "What I Do" grid and the count-ups; short real bio plus timeline; photo treatment.
+- R5 skills and contact: skills as grouped plain text with no levels; contact email-first, form optional; remove the Transmission/terminal theme; footer.
+- R6 polish and ship: decide on the blueprint grid, SpotlightCard glow and cyber HUD (default: remove them; keep the global CursorSpotlight); motion restraint; decide whether to drop GSAP (motion handles UI animation, GSAP only drives the modal and helpers); contrast pass; Lighthouse re-run (First Load JS for / grew from 154 kB to 206 kB in chunk 10); Vercel Analytics; preview deploy; merge.
+
+Open decisions: tracked dev files in the repo (active-theory-example.mp4, indiasignal_image.png, obsidian_image.png, content-brief.md); the console easter egg in ContactScene.
 
 ## Development & Testing Rules
 - Verify video and animation changes in `next dev` as well as `next start` (Strict Mode behaves differently: simulated unmount -> remount runs effect cleanups in dev).
@@ -419,6 +435,21 @@ export const milestones: Milestone[] = [
     - `ContactScene.tsx`: Added inner `<div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">` in the Direct Email card to guarantee horizontal flex alignment between email info and the copy button.
     - `SkillsScene.tsx`: Ensured all `space-y-*` layout classes are placed on direct parents of the intended child elements.
   - **Verification:** `npm run lint` → 0 errors, `npm run build` → 0 errors. Dev server live on `http://localhost:3000`.
+- **R1: Redesign Foundations (2026-12-08):**
+  - **Branch:** `redesign-editorial`. **Commit:** `48b4535`.
+  - **What changed:** Foundations pass, not a visual redesign. Gold made alpha-aware in Tailwind (`accent.gold: 'rgb(var(--color-accent-gold-rgb) / <alpha-value>)'`, dim gold likewise) so opacity modifiers such as `border-accent-gold/30` compile; display face switched to Instrument Serif (`app/fonts.ts`, `--font-display`); `components/ui/Loader.tsx` deleted and its store gate flattened to `isLoaded: true`.
+- **R1b: Verify R1, Audits, Doc Reconcile, Housekeeping (2026-12-08):**
+  - **Pre-R1 backup:** `git rev-parse backup-before-R1` == `HEAD` == `48b4535` (that branch did not mark the pre-R1 state), so a real backup `backup-pre-R1` was created at `d26f0dd`.
+  - **Step 1 — verification by measurement:**
+    - Hard-coded hex outside token defs (`globals.css` lines 28-29): `#F5B800` → `ContactScene.tsx` ×2 (console easter-egg styles), `app/opengraph-image.tsx` ×9; `#A67C00` → `app/opengraph-image.tsx` ×1.
+    - accent-gold opacity utilities: 11 distinct alpha classes in live code, all 11 present in `.next/static/css` with alpha resolved (no literal `<alpha-value>`): `/10`, `/20`, `/25`, `/30`, `/40`, `/50`, `/60`, `/70`, `/80`, `accent-gold-dim/40`, `accent-gold-dim/5`. No missing rule; styling intact.
+    - Name text (`Range.getBoundingClientRect`, headless Chrome, dev and prod identical): clamp `text-[clamp(2rem,10.5cqw,4.5rem)]`, min 32px active at 320px. "SHIVANSH" text width 106.2px @320 → 172.7px @1440 (~35% of column; ~65% margin). Non-monotonic at 768px because mobile (`<768`) uses a different container width.
+    - Text under 12px: 101 live DOM elements; source occurrences by file: JourneyScene 15, ContactScene 6, ProjectsList 3, ProjectDetailOverlay 2, SkillsScene 2, DebugHUD 2, Nav 2, Cursor 1.
+    - Loader / stripe-move / serifFont: only `globals.css` (`@keyframes stripe-move`), `app/fonts.ts` (`serifFont` alias) and context.md history remain; no live `Loader` import.
+    - Modal video (all 4 projects), `next dev` (Strict Mode) and production: readyState 4 (HAVE_ENOUGH_DATA), paused false, muted true, no "Preview unavailable", 0 console errors in the modal.
+    - Overflow at 320/360/375/768/1024/1280/1440: 0 (`document.scrollWidth` == `innerWidth`); no element right edge exceeded the viewport.
+  - **Step 2 — audits (report only):** terminal/system-theme copy, pill/badge + icon-square + glow-shadow counts, gold usage per section, and the chunk 10/10b/10c inventory were produced as a task report (feeds the R6 cleanup list).
+  - **Planned housekeeping in this task:** `.gitignore` extended with `.kiro/`, `.cursor/`, `.claude/`, `.idea/`; loader dead code removed (`@keyframes stripe-move`, `serifFont` alias, `setIsLoaded`).
 
 ## Known Layout Risks (Step 3 Audit)
 - **All Previous Risks Resolved in Chunk 8:**
