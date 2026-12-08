@@ -251,6 +251,43 @@ Copy removed from the About section in R4 (`components/scenes/JourneyScene.tsx`)
 - The "ABOUT" pill badge with its pulsing gold dot, and the "DOWNLOAD RESUME" pill (the left column keeps the resume link).
 - The photo HUD tags "SYS // 01" and "DTU · AE", the offset gold frame, and every `SpotlightCard` wrapper in this section.
 
+## Removed copy (R5 archive)
+Copy and UI labels removed from `components/scenes/SkillsScene.tsx` and `components/scenes/ContactScene.tsx` in R5. All of it was hard-coded in those two components — none of it lived in a content data file. Archived verbatim (JSX entities render as their literal characters: `&amp;` → `&`, `&mdash;` → `—`, `&ndash;` → `–`).
+
+### Skills — heading badge — removed
+- `SKILLS & COMPETENCIES` (the pill badge above the h2; the h2 itself keeps its words).
+
+### Skills — "Skills Overview" card — removed
+- Heading: `Skills Overview`
+- Stat labels and values: `Categories`, `Technologies`, `Advanced`, `In Problem Solving & Building Solutions` (the counters themselves were `6` and `22+`).
+
+### Skills — quote card — removed
+- `I focus on learning deeply, building consistently, and solving real-world problems with clean and efficient code.`
+- `— Shivansh Raj`
+
+### Contact — header badge and status — removed
+- `Contact` (the pill badge above the h2; the h2 itself keeps its words).
+- `[ SYSTEM : TERMINAL_READY ]` (the terminal toggle button label).
+- `CONNECT & NETWORK` (the label above the social links).
+
+### Contact — terminal drawer — removed in full
+- `bash — 80x24`
+- `● CONNECTED`
+- `shivansh@dtu:~$ shivansh --status`
+- `● SYSTEM STATUS: ONLINE & OPERATIONAL`
+- `Identity: Shivansh Raj — Software Engineer & AI Developer`
+- `Institution: Delhi Technological University (DTU, 2024–2028)`
+- `Availability: Open to Software Development, AI, and Full-Stack Internship Opportunities.`
+- `Direct Comms: shivanshrajoo@gmail.com`
+- The trailing prompt line `shivansh@dtu:~$ ▋` (block cursor).
+
+### Also changed in R5 (labels restyled, same or prescribed words)
+- Removed label `DIRECT EMAIL` (the email is now a plain large mailto link).
+- Copy button resting label `COPY EMAIL` → `Copy`; the confirmation wording `✓ COPIED` is unchanged.
+- Terminal-theme labels replaced as instructed: `Transmission Interface` → `Send a message`; `TRANSMIT MESSAGE` → `Send message`; `TRANSMITTING...` → `Sending…`; `Message Transmitted!` → `Message sent`.
+- Form field labels changed from uppercase to normal case, same words: `YOUR NAME` → `Your Name`; `EMAIL ADDRESS` → `Email Address`; `MESSAGE` → `Message`.
+- The form subtitle `Send a message directly to Shivansh Raj`, the success paragraph, and the `Send another message` button keep their words unchanged.
+
 ## Chunk 4 Implementation Plan
 - **SECTION_IDS & SECTION_ORDER (`lib/constants.ts` & `lib/scrollStore.ts`):**
   - Drop `HERO: 'hero'`. The 4 canonical sections are: `JOURNEY: 'journey'` (About), `PROJECTS: 'projects'`, `SKILLS: 'skills'`, `CONTACT: 'contact'`.
