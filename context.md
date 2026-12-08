@@ -230,6 +230,27 @@ export const milestones: Milestone[] = [
 ]
 ```
 
+## Removed copy (R4 archive)
+Copy removed from the About section in R4 (`components/scenes/JourneyScene.tsx`). Every string below was hard-coded in that component — none of it lived in a content data file, so nothing was removed from `content/`. Archived verbatim; the JSX entity forms `&amp;` and `&mdash;` render as `&` and `—`.
+
+### Stats bar (the 4-item card) — removed
+1. Delhi Technological University (DTU) — College
+2. B.Tech AE — Mechanical Engineering (Automotive)
+3. Problem Solver — By Mindset
+4. Builder — By Passion
+
+### "What I Do" grid (the 6 cards) — removed
+1. Build Intelligent Solutions — I build web and mobile applications that are fast, scalable, and solve real-world problems.
+2. Turn Ideas Into Impact — I ideate, design, and ship products that create value and make a difference.
+3. AI-Powered Experiences — I integrate AI to create smart, conversational, and automation-driven applications.
+4. Automate & Optimize — I love automation — building tools and workflows that save time and boost productivity.
+5. Full-Stack Development — I enjoy building end-to-end products — from clean UIs to robust backends and databases.
+6. Continuous Learner — I'm always exploring new technologies and leveling up every single day.
+
+### Also removed in R4 (decoration, not copy)
+- The "ABOUT" pill badge with its pulsing gold dot, and the "DOWNLOAD RESUME" pill (the left column keeps the resume link).
+- The photo HUD tags "SYS // 01" and "DTU · AE", the offset gold frame, and every `SpotlightCard` wrapper in this section.
+
 ## Chunk 4 Implementation Plan
 - **SECTION_IDS & SECTION_ORDER (`lib/constants.ts` & `lib/scrollStore.ts`):**
   - Drop `HERO: 'hero'`. The 4 canonical sections are: `JOURNEY: 'journey'` (About), `PROJECTS: 'projects'`, `SKILLS: 'skills'`, `CONTACT: 'contact'`.
