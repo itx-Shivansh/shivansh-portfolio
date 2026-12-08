@@ -168,8 +168,8 @@ Direction: quiet editorial, black and gold. Gold is an accent only (one word in 
 
 Roadmap:
 - R1 foundations: DONE (48b4535). Tokens, Instrument Serif, loader removed.
-- R1b verification, audits, doc reconcile, housekeeping: this task.
-- R2 identity: left column, nav, positioning line, availability line. Copy comes from the owner.
+- R1b verification, audits, doc reconcile, housekeeping: DONE (2c4eb28, e86975b).
+- R2 identity: left column, nav, positioning line, availability line. Copy comes from the owner. DONE (140fe04).
 - R3 projects as the centrepiece: preview media in cards (video plays on hover), modal becomes a case-study layout.
 - R4 About and education: remove the stats bar, the "What I Do" grid and the count-ups; short real bio plus timeline; photo treatment.
 - R5 skills and contact: skills as grouped plain text with no levels; contact email-first, form optional; remove the Transmission/terminal theme; footer.
@@ -449,7 +449,17 @@ export const milestones: Milestone[] = [
     - Modal video (all 4 projects), `next dev` (Strict Mode) and production: readyState 4 (HAVE_ENOUGH_DATA), paused false, muted true, no "Preview unavailable", 0 console errors in the modal.
     - Overflow at 320/360/375/768/1024/1280/1440: 0 (`document.scrollWidth` == `innerWidth`); no element right edge exceeded the viewport.
   - **Step 2 — audits (report only):** terminal/system-theme copy, pill/badge + icon-square + glow-shadow counts, gold usage per section, and the chunk 10/10b/10c inventory were produced as a task report (feeds the R6 cleanup list).
-  - **Housekeeping (this task):** `.gitignore` extended with `.kiro/`, `.cursor/`, `.claude/`, `.idea/`; loader dead code removed (`@keyframes stripe-move` in `globals.css`, `serifFont` alias in `app/fonts.ts`, `isLoaded`/`setIsLoaded` store gate and its always-true branches in `MainShell.tsx`, all pure no-ops).
+  - **Housekeeping:** `.gitignore` extended with `.kiro/`, `.cursor/`, `.claude/`, `.idea/`; loader dead code removed (`@keyframes stripe-move` in `globals.css`, `serifFont` alias in `app/fonts.ts`, `isLoaded`/`setIsLoaded` store gate and its always-true branches in `MainShell.tsx`, all pure no-ops).
+- **R2: Identity Column (2026-12-08):**
+  - **Branch:** `redesign-editorial`. **Commit:** `140fe04`. **Files changed:** `components/providers/MainShell.tsx`, `components/ui/Nav.tsx`, `content/identity.ts`, `content/contact.ts` (+104 / −147).
+  - **Copy moved to data (no words changed):** `content/identity.ts` gained `role`, `tagline`, `status.location`, `status.availability`, `ctas.primary`, `ctas.resume` (all verbatim from the former hard-coded strings); `content/contact.ts` socials reordered to GitHub, LinkedIn, Instagram to match render order. The left column now reads every visible string from `content/identity.ts` / `content/contact.ts`.
+  - **Name:** one `<h1>` with `aria-label="Shivansh Raj"`; computed accessible name "Shivansh Raj" (raw text "ShivanshRaj"). Instrument Serif, normal weight, `leading-[0.95]`, `tracking-[-0.02em]`; line 1 "Shivansh" white, line 2 "Raj" gold + italic — the only gold in the name. Sizing `text-[clamp(3rem,28.6cqw,9rem)]`. The ceiling was raised from the spec's 8rem to 9rem with the owner's explicit sign-off, because the 8rem cap limited fill to ~77% at ≥1280.
+  - **Measured fill** (`Range.getBoundingClientRect` text width ÷ `.container-inline` column, headless Chrome, production): 320 → 230.89/272 = 84.9%; 375 → 277.58/327 = 84.9%; 768 → 427.41/657 = 65.1% (9rem cap, single column — allowed to be smaller); 1024 → 317.47/374 = 84.9%; 1280 → 415.02/488.94 = 84.9%; 1440 → 420.75/495.67 = 84.9%. Within 80–88% at all three desktop widths; never overflows.
+  - **Column rebuild (top → bottom):** DTU/Engineering badge pill, its glow and its ping dot removed; role line is plain Inter (`text-lg sm:text-xl`) off-white; tagline/bio is plain Inter 15–16px muted with `max-w-[36ch]` and the gold "real-world" underline removed; nav rail restyled to Inter `text-sm` (muted at rest, gold label + gold line for the active item, focus rings kept, glow removed); one primary button (solid gold, black text) for "Get in touch"; the resume link is a plain text link with a small download arrow; socials are plain text links (GitHub, LinkedIn, Instagram, Email) with `aria-label` + `target/rel` kept; the top strip renders the two strings as plain 13px muted with no pulse/ping.
+  - **Counts (headless Chrome):** left-column gold elements 19 → 13 (`goldHeader`); nav-rail gold 6 → 6 (`goldRail`); text under 12px in header/rail/dock/status bar 6 → 0 (at every width 320–1440). Remaining gold is only "Raj", the active nav item and its line, the primary button, and focus/hover states.
+  - **Verification:** `npm run lint` clean; `npm run build` ok — First Load JS for `/` = 206 kB (page 25.9 kB). Production (`next start`): `/` 200 and 0 console errors at all 6 widths; all 4 project-modal videos `readyState 4, paused false`; nav clicks scroll each section (targetTop ≈ 80); active nav item tracks About/Projects/Skills/Contact while scrolling; Tab order Skip → 4 nav → Get in touch → Resume → GitHub/LinkedIn/Instagram/Email → right column, all with gold focus rings; exactly one `<h1>`. Dev (`next dev`): `/` 200, 0 errors besides the two known dev-only warnings (SpotlightCard `PopChild` ref warning; `/images/shivansh.jpg` LCP `priority` hint); modal videos play.
+  - **Screenshots (outside repo, `%TEMP%`):** before + after at 375/1024/1440 (`r2-before-*`, `r2-after3-prod-*`, `r2-after-dev-*`).
+  - **Could not verify:** fill % at widths other than the six sampled; reduced-motion rendering (harness did not force the media feature). Left as-is: the nav labels (About/Projects/Skills/Contact) stay in `Nav.tsx` `NAV_ITEMS` because they are structural routing data colocated with the section IDs, not identity/contact copy.
 
 ## Known Layout Risks (Step 3 Audit)
 - **All Previous Risks Resolved in Chunk 8:**
