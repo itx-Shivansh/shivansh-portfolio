@@ -61,7 +61,7 @@ export default function JourneyScene() {
         >
           {/* Left Column: Heading, Subtitle & Bio */}
           <div className="space-y-5">
-            <h2 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight">
+            <h2 className="font-display font-extrabold text-[clamp(2rem,1.2rem_+_2.2vw,2.75rem)] tracking-[-0.01em] leading-[1.1]">
               <span className="text-white">About </span>
               <span className="text-accent-gold">Me</span>
             </h2>
@@ -223,7 +223,9 @@ export default function JourneyScene() {
                     <path strokeLinecap="round" strokeLinejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                   </svg>
                 </div>
-                <h3 className="font-display text-lg font-bold text-accent-gold">What I Do</h3>
+                <h3 className="font-body text-lg font-semibold text-accent-gold tracking-normal">
+                  What I Do
+                </h3>
               </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -334,7 +336,9 @@ export default function JourneyScene() {
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
                   </svg>
                 </div>
-                <h3 className="font-display text-lg font-bold text-accent-gold">Education</h3>
+                <h3 className="font-body text-lg font-semibold text-accent-gold tracking-normal">
+                  Education
+                </h3>
               </div>
 
               {/* Vertical Timeline List */}

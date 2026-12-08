@@ -185,7 +185,7 @@ export default function ContactScene() {
             className="w-full space-y-7"
           >
             {/* Dual-Color Big Headline */}
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight leading-[1.05]">
+            <h2 className="font-display font-extrabold text-[clamp(2rem,1.2rem_+_2.2vw,2.75rem)] tracking-[-0.01em] leading-[1.1]">
               <span className="block text-white">Let&apos;s Build</span>
               <span className="block text-accent-gold">Something</span>
               <span className="block text-white">Extraordinary.</span>
@@ -218,7 +218,7 @@ export default function ContactScene() {
                       href={`mailto:${directEmail}`}
                       onClick={() => sound.playClick()}
                       onMouseEnter={() => sound.playHover()}
-                      className="block font-display font-bold text-white hover:text-accent-gold transition-colors min-w-0 break-all"
+                      className="block font-body font-semibold text-white tracking-normal hover:text-accent-gold transition-colors min-w-0 break-all"
                       style={{ fontSize: 'clamp(0.95rem, 4.6vw, 1.25rem)', overflowWrap: 'anywhere' }}
                     >
                       {directEmail}
@@ -336,7 +336,7 @@ export default function ContactScene() {
                   <div className="w-14 h-14 rounded-full bg-[#1c180e] border border-accent-gold flex items-center justify-center text-accent-gold text-2xl shadow-[0_0_20px_rgb(var(--color-accent-gold-rgb)/1)]">
                     ✓
                   </div>
-                  <h3 className="font-display text-xl font-bold text-white">
+                  <h3 className="font-body text-xl font-semibold text-white tracking-normal">
                     Message Transmitted!
                   </h3>
                   <p className="text-xs text-neutral-300 max-w-xs leading-relaxed">
@@ -362,7 +362,7 @@ export default function ContactScene() {
                       </svg>
                     </div>
                     <div>
-                      <h3 className="font-display text-base font-bold text-white">
+                      <h3 className="font-body text-base font-semibold text-white tracking-normal">
                         Transmission Interface
                       </h3>
                       <p className="text-xs text-neutral-400">

@@ -77,7 +77,7 @@ export default function SkillsScene() {
               Skills &amp; Competencies
             </span>
           </div>
-          <h2 className="font-display text-2xl sm:text-4xl font-extrabold tracking-tight">
+          <h2 className="font-display font-extrabold text-[clamp(2rem,1.2rem_+_2.2vw,2.75rem)] tracking-[-0.01em] leading-[1.1]">
             <span className="text-white">Skills &amp; </span>
             <span className="text-accent-gold">Competencies</span>
           </h2>
@@ -165,7 +165,9 @@ export default function SkillsScene() {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
                 </svg>
               </div>
-              <h3 className="font-display text-sm sm:text-base font-bold text-accent-gold">Skills Overview</h3>
+              <h3 className="font-body text-sm sm:text-base font-semibold text-accent-gold tracking-normal">
+                Skills Overview
+              </h3>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
@@ -187,7 +189,7 @@ export default function SkillsScene() {
 
               {/* Stat 3 */}
               <div className="space-y-0.5 pt-3 sm:pt-0 sm:pl-6">
-                <div className="font-display text-lg sm:text-xl font-bold text-accent-gold">
+                <div className="font-body text-lg sm:text-xl font-semibold text-accent-gold tracking-normal">
                   Advanced
                 </div>
                 <div className="text-xs text-neutral-400 font-medium">In Problem Solving &amp; Building Solutions</div>
@@ -222,7 +224,7 @@ export default function SkillsScene() {
                           </svg>
                         )}
                       </div>
-                      <h3 className="font-display text-base font-bold text-white min-w-0 break-words group-hover:text-accent-gold transition-colors">
+                      <h3 className="font-body text-base font-semibold text-white tracking-normal min-w-0 break-words group-hover:text-accent-gold transition-colors">
                         {group.category}
                       </h3>
                     </div>
