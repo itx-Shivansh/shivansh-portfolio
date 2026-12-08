@@ -449,7 +449,7 @@ export const milestones: Milestone[] = [
     - Modal video (all 4 projects), `next dev` (Strict Mode) and production: readyState 4 (HAVE_ENOUGH_DATA), paused false, muted true, no "Preview unavailable", 0 console errors in the modal.
     - Overflow at 320/360/375/768/1024/1280/1440: 0 (`document.scrollWidth` == `innerWidth`); no element right edge exceeded the viewport.
   - **Step 2 — audits (report only):** terminal/system-theme copy, pill/badge + icon-square + glow-shadow counts, gold usage per section, and the chunk 10/10b/10c inventory were produced as a task report (feeds the R6 cleanup list).
-  - **Planned housekeeping in this task:** `.gitignore` extended with `.kiro/`, `.cursor/`, `.claude/`, `.idea/`; loader dead code removed (`@keyframes stripe-move`, `serifFont` alias, `setIsLoaded`).
+  - **Housekeeping (this task):** `.gitignore` extended with `.kiro/`, `.cursor/`, `.claude/`, `.idea/`; loader dead code removed (`@keyframes stripe-move` in `globals.css`, `serifFont` alias in `app/fonts.ts`, `isLoaded`/`setIsLoaded` store gate and its always-true branches in `MainShell.tsx`, all pure no-ops).
 
 ## Known Layout Risks (Step 3 Audit)
 - **All Previous Risks Resolved in Chunk 8:**

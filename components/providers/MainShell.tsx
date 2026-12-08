@@ -11,7 +11,6 @@ import { motionEase } from '@/lib/motion'
 
 export default function MainShell({ children }: { children: React.ReactNode }) {
   const selectedProject = useScrollStore((state) => state.selectedProject)
-  const isLoaded = useScrollStore((state) => state.isLoaded)
   const scrollToSection = useScrollStore((state) => state.scrollToSection)
   const prefersReduced = useReducedMotion()
 
@@ -40,7 +39,7 @@ export default function MainShell({ children }: { children: React.ReactNode }) {
       id="main-content"
       className={clsx(
         'relative transition-opacity duration-500 bg-transparent',
-        !isLoaded || selectedProject
+        selectedProject
           ? 'pointer-events-none opacity-0 invisible -z-10'
           : 'z-[20] opacity-100 visible'
       )}
@@ -53,7 +52,7 @@ export default function MainShell({ children }: { children: React.ReactNode }) {
             <motion.div
               variants={containerVariants}
               initial="hidden"
-              animate={isLoaded ? 'visible' : 'hidden'}
+              animate="visible"
               className="space-y-5 container-inline min-w-0"
             >
               {/* Badge Pill with Radar Ping */}
@@ -102,7 +101,7 @@ export default function MainShell({ children }: { children: React.ReactNode }) {
             {/* Bottom Actions & Social Links */}
             <motion.div
               initial={prefersReduced ? false : { opacity: 0, y: 16 }}
-              animate={isLoaded ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: prefersReduced ? 0 : 0.5, delay: prefersReduced ? 0 : 0.35, ease: motionEase.snap }}
               className="space-y-6 pt-6 lg:pt-0"
             >

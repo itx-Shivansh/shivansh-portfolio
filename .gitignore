@@ -31,6 +31,12 @@ yarn-error.log*
 # vercel
 .vercel
 
+# agent / IDE folders
+.kiro/
+.cursor/
+.claude/
+.idea/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

@@ -21,10 +21,6 @@ export const displayFont = Instrument_Serif({
   preload: true,
 })
 
-// Alias: --font-display points to the same font so existing classes work.
-// We set both variables in layout.tsx via the same className.
-export const serifFont = displayFont
-
 /**
  * Body/UI face: Inter
  *

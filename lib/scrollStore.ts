@@ -12,7 +12,6 @@ interface ScrollState {
   chapterProgress: Record<string, number>
   selectedProject: Project | null
 
-  isLoaded: boolean
   isDebugOpen: boolean
   cursorState: CursorMode
   cursorText: string | null
@@ -24,7 +23,6 @@ interface ScrollState {
   setScrollY: (y: number) => void
   setChapterProgress: (section: string, progress: number) => void
   setSelectedProject: (project: Project | null) => void
-  setIsLoaded: (loaded: boolean) => void
   setIsDebugOpen: (open: boolean | ((prev: boolean) => boolean)) => void
   setCursorState: (state: CursorMode, text?: string | null) => void
   setLenis: (lenis: Lenis | null) => void
@@ -43,7 +41,6 @@ export const useScrollStore = create<ScrollState>((set, get) => ({
   },
   selectedProject: null,
 
-  isLoaded: true,
   isDebugOpen: false,
   cursorState: 'default',
   cursorText: null,
@@ -61,7 +58,6 @@ export const useScrollStore = create<ScrollState>((set, get) => ({
       },
     })),
   setSelectedProject: (project) => set({ selectedProject: project }),
-  setIsLoaded: (loaded) => set({ isLoaded: loaded }),
   setIsDebugOpen: (open) =>
     set((state) => ({
       isDebugOpen: typeof open === 'function' ? open(state.isDebugOpen) : open,
