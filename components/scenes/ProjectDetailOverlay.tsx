@@ -12,6 +12,10 @@ interface ProjectDetailOverlayProps {
   onClose: () => void
 }
 
+/** Elements that can receive focus inside the dialog — used by the focus trap. */
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+
 function ProjectPreviewVideo({ project }: { project: Project }) {
   const [error, setError] = useState(false)
   const videoRef = useRef<HTMLVideoElement>(null)
@@ -59,11 +63,9 @@ function ProjectPreviewVideo({ project }: { project: Project }) {
   }
 
   return (
-    <div className="space-y-4 border-t border-white/10 pt-8">
-      <h3 className="font-display text-lg font-bold text-white">
-        Project Preview
-      </h3>
-      <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-black flex items-center justify-center">
+    <div className="space-y-4">
+      <h3 className="font-display text-2xl text-text-base">Project Preview</h3>
+      <div className="relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-black">
         {error ? (
           <p className="font-mono text-xs text-neutral-500">Preview unavailable</p>
         ) : (
@@ -76,6 +78,7 @@ function ProjectPreviewVideo({ project }: { project: Project }) {
             loop
             playsInline
             controls
+            tabIndex={-1}
             preload="metadata"
             aria-label={`Preview of ${project.title}`}
             onError={handleVideoError}
@@ -90,6 +93,8 @@ function ProjectPreviewVideo({ project }: { project: Project }) {
 export default function ProjectDetailOverlay({ project, onClose }: ProjectDetailOverlayProps) {
   const overlayRef = useRef<HTMLDivElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
+  const closeButtonRef = useRef<HTMLButtonElement>(null)
+  const triggerRef = useRef<HTMLElement | null>(null)
   const lenis = useScrollStore((state) => state.lenis)
 
   const handleClose = useCallback(() => {
@@ -120,6 +125,9 @@ export default function ProjectDetailOverlay({ project, onClose }: ProjectDetail
   useEffect(() => {
     if (!project) return
 
+    // Remember the element that opened the modal so focus can return to it on close.
+    triggerRef.current = document.activeElement as HTMLElement | null
+
     sound.playTransition()
 
     if (lenis) lenis.stop()
@@ -142,38 +150,91 @@ export default function ProjectDetailOverlay({ project, onClose }: ProjectDetail
       )
     }
 
-    // Keyboard accessibility: Escape to close
+    // Move focus into the dialog on open (close control, else the dialog itself).
+    if (closeButtonRef.current) {
+      closeButtonRef.current.focus()
+    } else if (contentNode) {
+      contentNode.setAttribute('tabindex', '-1')
+      contentNode.focus()
+    }
+
+    // Keyboard accessibility: Escape to close, Tab cycles inside the dialog.
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
+        e.preventDefault()
         handleClose()
+        return
+      }
+
+      if (e.key !== 'Tab') return
+
+      const container = contentRef.current
+      if (!container) return
+
+      const nodes = Array.from(
+        container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+      ).filter((el) => el.offsetParent !== null || el === document.activeElement)
+
+      if (nodes.length === 0) {
+        e.preventDefault()
+        return
+      }
+
+      const first = nodes[0]
+      const last = nodes[nodes.length - 1]
+      const active = document.activeElement
+
+      if (e.shiftKey) {
+        if (active === first || !container.contains(active)) {
+          e.preventDefault()
+          last.focus()
+        }
+      } else if (active === last || !container.contains(active)) {
+        e.preventDefault()
+        first.focus()
       }
     }
 
     // Prevent ALL wheel/touch events inside modal from leaking to background
     const preventLeak = (e: Event) => e.stopPropagation()
 
-    window.addEventListener('keydown', handleKeyDown)
+    // Capture phase so Escape still reaches us while focus sits on a native
+    // control (e.g. the <video controls> media UI) that would otherwise swallow
+    // the keydown before it bubbles up to window.
+    window.addEventListener('keydown', handleKeyDown, { capture: true })
     if (overlayNode) {
       overlayNode.addEventListener('wheel', preventLeak, { capture: true })
       overlayNode.addEventListener('touchmove', preventLeak, { capture: true })
     }
     document.body.style.overflow = 'hidden' // Lock background scroll while modal open
     document.documentElement.style.overflow = 'hidden' // Also lock html element to be safe
-    // Force native cursor to be visible during modal — safety net
-    document.documentElement.style.cursor = 'auto'
-    document.body.style.cursor = 'auto'
 
     return () => {
-      window.removeEventListener('keydown', handleKeyDown)
+      window.removeEventListener('keydown', handleKeyDown, { capture: true })
       if (overlayNode) {
         overlayNode.removeEventListener('wheel', preventLeak, { capture: true })
         overlayNode.removeEventListener('touchmove', preventLeak, { capture: true })
       }
       document.body.style.overflow = ''
       document.documentElement.style.overflow = ''
-      // Re-enable custom cursor engine after modal fully closes
-      document.documentElement.style.cursor = ''
-      document.body.style.cursor = ''
+
+      // Return focus to the card that opened the modal. MainShell hides <main>
+      // while the modal is open, so document.activeElement can already be <body>
+      // by the time this effect runs — resolve the exact opening card button as a
+      // fallback so focus lands on the trigger, not the page body.
+      const stored = triggerRef.current
+      const trigger =
+        stored && stored !== document.body && document.contains(stored)
+          ? stored
+          : Array.from(
+              document.querySelectorAll<HTMLButtonElement>('button[aria-label^="Open details"]')
+            ).find(
+              (btn) => btn.getAttribute('aria-label') === `Open details for ${project.title}`
+            ) || null
+
+      if (trigger && typeof trigger.focus === 'function') {
+        requestAnimationFrame(() => trigger.focus())
+      }
     }
   }, [project, handleClose, lenis])
 
@@ -182,7 +243,7 @@ export default function ProjectDetailOverlay({ project, onClose }: ProjectDetail
   const overlayContent = (
     <div
       ref={overlayRef}
-      className="fixed inset-0 flex items-center justify-center overflow-y-auto bg-bg-base p-4 sm:p-6 backdrop-blur-2xl md:p-12 lg:p-16 select-none h-dvh min-h-dvh"
+      className="fixed inset-0 flex items-center justify-center overflow-y-auto bg-black/80 p-4 backdrop-blur-md sm:p-6 select-none h-dvh min-h-dvh"
       style={{
         zIndex: 2147483647,
         isolation: 'isolate',
@@ -198,122 +259,95 @@ export default function ProjectDetailOverlay({ project, onClose }: ProjectDetail
       <div
         ref={contentRef}
         onClick={(e) => e.stopPropagation()} // Prevent click inside modal from closing
-        className="relative my-auto w-full max-w-4xl rounded-2xl sm:rounded-3xl border border-border-subtle bg-bg-surface p-5 sm:p-8 shadow-2xl backdrop-blur-xl md:p-12 space-y-8 max-h-[85dvh] overflow-y-auto"
+        className="relative my-auto w-full max-w-[56rem] space-y-8 overflow-y-auto max-h-[85dvh] rounded-xl border border-white/10 bg-[#050505] p-5 sm:p-8"
       >
-        {/* Top Header Bar */}
-        <div className="flex items-center justify-between border-b border-white/10 pb-6">
-          <div className="flex items-center gap-3">
-            <span className="rounded-full border border-accent-gold/40 bg-[#1c180e] px-4 py-1 font-mono text-xs font-bold text-accent-gold shadow-md">
-              {project.role}
-            </span>
-          </div>
-
+        {/* Close control */}
+        <div className="flex justify-end">
           <button
+            ref={closeButtonRef}
             onClick={handleClose}
             data-cursor="interactive"
             data-cursor-text="CLOSE"
-            className="group flex items-center gap-2 rounded-full border border-white/10 bg-[#121215] px-4 py-2 text-xs font-semibold text-neutral-300 transition-all duration-200 hover:border-accent-gold/60 hover:text-white"
+            className="rounded-sm font-body text-sm text-text-muted-ed transition-colors hover:text-text-base focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-gold"
           >
-            <span>Close</span>
-            <span className="rounded bg-black/60 px-1.5 py-0.5 text-[10px] font-mono text-neutral-400">
-              ESC
-            </span>
+            Close
           </button>
         </div>
 
-        {/* Title & Hook */}
+        {/* Title, role line, hook */}
         <div className="space-y-4">
           <h2
             id="project-detail-title"
-            className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-white leading-tight"
+            className="font-display text-[clamp(1.75rem,1.2rem+1.6vw,2.5rem)] leading-[1.1] tracking-[-0.01em] text-text-base"
           >
             {project.title}
           </h2>
-          <p className="font-display text-lg sm:text-xl font-normal text-accent-gold">
+          <p className="font-body text-[15px] text-text-muted-ed">{project.role}</p>
+          <p className="max-w-[62ch] font-body text-[17px] leading-relaxed text-[rgba(237,232,221,0.85)]">
             {project.hook}
           </p>
         </div>
 
-        {/* Tech Stack Pills */}
-        <div className="space-y-3">
-          <p className="font-mono text-xs font-bold text-accent-gold tracking-widest uppercase">TECHNOLOGY STACK</p>
-          <div className="flex flex-wrap gap-2.5">
-            {project.technologies.map((tech, idx) => (
-              <span
-                key={idx}
-                className="rounded-xl border border-white/10 bg-[#121215] px-3.5 py-1.5 text-xs font-semibold text-neutral-200"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-        </div>
+        {/* Meta row — technologies as one muted line */}
+        <p className="font-body text-sm text-text-muted-ed">{project.technologies.join(' · ')}</p>
 
         {/* Capability & Architecture Section (data-driven) OR Generic Highlights */}
         {project.capabilities && project.architectureHighlights ? (
-          <div className="space-y-8 border-t border-white/10 pt-8">
-            {/* Capability cards heading */}
-            <div className="space-y-4">
-              <h3 className="font-display text-lg font-bold text-white">
+          <>
+            {/* Capabilities */}
+            <div className="space-y-3">
+              <h3 className="font-display text-2xl text-text-base">
                 {project.sectionTitle || 'Capabilities & Highlights'}
               </h3>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
                 {project.capabilities.map((cap, idx) => (
                   <div
                     key={idx}
-                    className="group rounded-2xl border border-white/10 bg-[#121215]/80 p-5 transition-all duration-300 hover:border-accent-gold/50 hover:bg-[#1a1710]/50"
+                    className="border-t border-[color:var(--color-rule)] py-5 first:border-t-0"
                   >
-                    <div className="flex items-start gap-2.5 mb-2">
-                      <span className="font-mono text-xs text-accent-gold mt-0.5 select-none">
-                        {cap.icon}
-                      </span>
-                      <h4 className="font-display text-base font-bold text-white leading-tight">
-                        {cap.title}
-                      </h4>
-                    </div>
-                    <p className="text-xs text-neutral-300 mb-3 leading-relaxed pl-5">
+                    <h4 className="font-body text-base font-semibold text-text-base">
+                      {cap.title}
+                    </h4>
+                    <p className="mt-2 max-w-[62ch] font-body text-[15px] leading-relaxed text-text-muted-ed">
                       {cap.description}
                     </p>
-                    <div className="flex flex-wrap gap-1.5 pl-5">
-                      {cap.keyConcepts.map((concept, i) => (
-                        <span
-                          key={i}
-                          className="font-mono text-[10px] tracking-wider text-accent-gold uppercase px-2 py-0.5 rounded bg-[#1c180e] border border-accent-gold/30"
-                        >
-                          {concept}
-                        </span>
-                      ))}
-                    </div>
+                    <p className="mt-2 font-body text-[13px] text-text-muted-ed">
+                      {cap.keyConcepts.join(' · ')}
+                    </p>
                   </div>
                 ))}
               </div>
             </div>
 
             {/* Architecture & Engineering Highlights */}
-            <div className="space-y-4 border-t border-white/10 pt-6">
-              <h3 className="font-display text-lg font-bold text-white">
+            <div className="space-y-3">
+              <h3 className="font-display text-2xl text-text-base">
                 Architecture &amp; Engineering Highlights
               </h3>
-              <ul className="space-y-2.5">
+              <ul>
                 {project.architectureHighlights.map((highlight, idx) => (
-                  <li key={idx} className="flex items-start gap-3 text-xs sm:text-sm text-neutral-300">
-                    <span className="mt-1.5 w-2 h-2 rounded-full bg-accent-gold shrink-0" />
-                    <span>{highlight}</span>
+                  <li
+                    key={idx}
+                    className="border-t border-[color:var(--color-rule)] py-4 first:border-t-0 first:pt-0 font-body text-[15px] leading-relaxed text-text-base"
+                  >
+                    {highlight}
                   </li>
                 ))}
               </ul>
             </div>
-          </div>
+          </>
         ) : (
-          <div className="space-y-4 border-t border-white/10 pt-8">
-            <h3 className="font-display text-lg font-bold text-white">
+          <div className="space-y-3">
+            <h3 className="font-display text-2xl text-text-base">
               Key Architecture &amp; Highlights
             </h3>
-            <ul className="space-y-3">
+            <ul>
               {project.highlights.map((highlight, idx) => (
-                <li key={idx} className="flex items-start gap-3 text-xs sm:text-sm text-neutral-300">
-                  <span className="mt-1.5 w-2 h-2 rounded-full bg-accent-gold shrink-0" />
-                  <span>{highlight}</span>
+                <li
+                  key={idx}
+                  className="border-t border-[color:var(--color-rule)] py-4 first:border-t-0 first:pt-0 font-body text-[15px] leading-relaxed text-text-base"
+                >
+                  {highlight}
                 </li>
               ))}
             </ul>
@@ -324,18 +358,15 @@ export default function ProjectDetailOverlay({ project, onClose }: ProjectDetail
         <ProjectPreviewVideo project={project} />
 
         {/* Footer Actions / Links */}
-        <div className="flex flex-wrap items-center gap-4 border-t border-white/10 pt-8">
+        <div className="flex flex-wrap items-center gap-6">
           {project.links.github && (
             <a
               href={project.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-[#121215] px-6 py-3.5 text-xs font-semibold text-white transition-all duration-200 hover:border-accent-gold/60 hover:text-accent-gold shadow-lg"
+              className="rounded-sm font-body text-sm text-text-muted-ed underline-offset-4 transition-colors hover:text-text-base hover:underline hover:decoration-accent-gold focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-gold"
             >
-              <span>GitHub Repository</span>
-              <span className="text-accent-gold font-bold transition-transform group-hover:translate-x-1">
-                ↗
-              </span>
+              GitHub ↗
             </a>
           )}
 
@@ -344,12 +375,9 @@ export default function ProjectDetailOverlay({ project, onClose }: ProjectDetail
               href={project.links.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-2xl bg-accent-gold hover:brightness-110 px-7 py-3.5 text-xs font-mono font-extrabold text-black transition-all shadow-lg hover:scale-[1.02]"
+              className="rounded-md bg-accent-gold px-4 py-2 font-body text-sm font-semibold text-black transition-[filter] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-gold focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]"
             >
-              <span>Visit Live Demo</span>
-              <span className="transition-transform group-hover:translate-x-1">
-                ↗
-              </span>
+              Live ↗
             </a>
           )}
         </div>
