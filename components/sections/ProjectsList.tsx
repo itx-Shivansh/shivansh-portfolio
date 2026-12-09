@@ -79,8 +79,8 @@ export default function ProjectsList() {
         </p>
       </motion.div>
 
-      {/* HTML Cards List with lg hover-dimming */}
-      <div className="space-y-4 lg:group/projects">
+      {/* HTML Cards List */}
+      <div className="space-y-4">
         {projects.map((project, index) => {
           const showVideo = !!project.previewVideo && !failedIds[project.id]
 
@@ -105,7 +105,7 @@ export default function ProjectsList() {
                   pausePreview(project.id)
                 }
               }}
-              className="group relative block w-full rounded-xl border border-white/10 bg-surface-card p-5 text-left transition-colors duration-300 hover:border-accent-gold/40 has-[:focus-visible]:border-accent-gold/40 lg:group-hover/projects:opacity-60 lg:hover:!opacity-100"
+              className="group relative block w-full rounded-xl border border-white/10 bg-surface-card p-5 text-left transition-colors duration-300 hover:border-accent-gold/40 has-[:focus-visible]:border-accent-gold/40"
             >
               {/* Primary clickable area: sibling to the links below, no nesting */}
               <button

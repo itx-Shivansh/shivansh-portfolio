@@ -156,14 +156,6 @@
     box-shadow: 0 0 35px -5px rgb(var(--color-accent-gold-dim-rgb) / 0.3);
   }
 
-  /* Technical Gridlines & Crosshair Markers */
-  .bg-technical-grid {
-    background-image: 
-      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    background-size: 80px 80px;
-  }
-
   /* Container query utilities */
   .container-inline {
     container-type: inline-size;
