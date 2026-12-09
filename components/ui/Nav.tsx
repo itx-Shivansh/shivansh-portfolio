@@ -108,7 +108,6 @@ export function NavRail() {
  */
 export default function Nav() {
   const { activeSection, scrollToSection, selectedProject } = useScrollStore()
-  const prefersReduced = useReducedMotion()
 
   if (selectedProject) return null
 
@@ -140,20 +139,9 @@ export default function Nav() {
               className="relative min-w-[48px] min-h-[44px] px-3.5 py-2 rounded-full flex flex-col items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-gold"
               aria-label={`Navigate to ${item.label}`}
             >
-              {isActive && (
-                <motion.span
-                  layoutId="mobileNavActivePill"
-                  className="absolute inset-0 rounded-full bg-[#1c180e] border border-accent-gold/50"
-                  transition={
-                    prefersReduced
-                      ? { duration: 0 }
-                      : { type: 'spring', stiffness: 400, damping: 32 }
-                  }
-                />
-              )}
               <span
                 className={clsx(
-                  'relative z-10 text-xs font-mono tracking-tight uppercase transition-colors',
+                  'text-xs font-mono tracking-tight uppercase transition-colors',
                   isActive ? 'text-accent-gold font-bold' : 'text-neutral-400 hover:text-white'
                 )}
               >
