@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import { displayFont, bodyFont, monoFont } from './fonts'
 import CursorSpotlight from '@/components/ui/CursorSpotlight'
-import Cursor from '@/components/ui/Cursor'
 import Nav from '@/components/ui/Nav'
 import DebugHUD from '@/components/ui/DebugHUD'
 import SmoothScrollProvider from '@/components/providers/SmoothScrollProvider'
@@ -76,7 +75,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
           {/* Global UI Overlays */}
           <TabTitleController />
-          <Cursor />
           <Nav />
           <DebugHUD />
 
