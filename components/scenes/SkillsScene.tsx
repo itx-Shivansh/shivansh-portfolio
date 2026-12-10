@@ -9,7 +9,7 @@ export default function SkillsScene() {
   return (
     <section id="skills" className="relative w-full scroll-mt-20">
       <motion.div
-        initial={prefersReduced ? false : { opacity: 0, y: 16 }}
+        initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.1 }}
         transition={{ duration: prefersReduced ? 0 : 0.5, ease: [0.16, 1, 0.3, 1] }}

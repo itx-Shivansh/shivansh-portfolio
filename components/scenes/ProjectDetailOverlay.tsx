@@ -261,7 +261,10 @@ export default function ProjectDetailOverlay({ project, onClose }: ProjectDetail
           : null
 
     if (trigger && typeof trigger.focus === 'function') {
-      requestAnimationFrame(() => trigger.focus())
+      // preventScroll keeps the page scroll position byte-for-byte identical to
+      // what it was before the modal opened (browsers otherwise scroll the
+      // focused element into view, nudging the page a few pixels).
+      requestAnimationFrame(() => trigger.focus({ preventScroll: true }))
     }
   }, [])
 

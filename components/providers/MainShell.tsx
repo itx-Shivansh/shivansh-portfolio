@@ -42,8 +42,14 @@ export default function MainShell({ children }: { children: React.ReactNode }) {
     },
   }
 
+  // `hidden` MUST be identical on the server and on the first client render.
+  // `useReducedMotion()` reads a client-only media query, so branching the
+  // initial style on it made the server emit the animated initial
+  // (opacity:0/translateY(14px)) while a reduced-motion client hydrated the
+  // static one (opacity:1) — a React hydration mismatch. Reduced motion is now
+  // honoured purely through a zero-length transition on `visible`.
   const itemVariants: Variants = {
-    hidden: prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 },
+    hidden: { opacity: 0, y: 14 },
     visible: {
       opacity: 1,
       y: 0,
@@ -106,7 +112,7 @@ export default function MainShell({ children }: { children: React.ReactNode }) {
 
             {/* Bottom Actions & Social Links */}
             <motion.div
-              initial={prefersReduced ? false : { opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: prefersReduced ? 0 : 0.5, delay: prefersReduced ? 0 : 0.35, ease: motionEase.snap }}
               className="space-y-8 pt-10 lg:pt-0"

@@ -65,7 +65,7 @@ export default function ProjectsList() {
   return (
     <section id="projects" className="relative w-full space-y-6 scroll-mt-20">
       <motion.div
-        initial={prefersReduced ? false : { opacity: 0, y: 16 }}
+        initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: prefersReduced ? 0 : 0.5, ease: [0.16, 1, 0.3, 1] }}
@@ -87,7 +87,7 @@ export default function ProjectsList() {
           return (
             <motion.div
               key={project.id}
-              initial={prefersReduced ? false : { opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.12 }}
               transition={{
