@@ -7,7 +7,7 @@ import { contact } from '@/content/contact'
 import { useScrollStore } from '@/lib/scrollStore'
 import { sound } from '@/lib/sound'
 import { NavRail } from '@/components/ui/Nav'
-import { motionEase } from '@/lib/motion'
+import { motionEase } from '@/lib/motion/tokens'
 
 export default function MainShell({ children }: { children: React.ReactNode }) {
   const selectedProject = useScrollStore((state) => state.selectedProject)

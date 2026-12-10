@@ -13,7 +13,7 @@ Personal portfolio site for Shivansh Raj, Software Engineer, AI Developer, and F
 | Framework | Next.js 14 (App Router) |
 | UI | React 18 |
 | Styling | Tailwind CSS 3 + PostCSS |
-| Animation | GSAP 3 + @gsap/react |
+| Animation | Motion 14 (`motion/react`) |
 | Smooth scroll | Lenis 1 |
 | State | Zustand 4 |
 | Fonts | Syne (display), Inter (body), JetBrains Mono (mono) — all via `next/font/google` |
