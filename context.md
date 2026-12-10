@@ -623,6 +623,10 @@ Copy and UI labels removed from `components/scenes/SkillsScene.tsx` and `compone
   - **Grep:** `nonexistent|TODO|FIXME|XXX|testMarker|__TEST__` in `*.{ts,tsx,js,jsx,css}` → only the pre-existing `context.md` history lines; no live markers in `components/` or `app/`.
   - **Could not verify (stated plainly):** (1) the pre-R6b build's `scrollY`-preservation was not measured by running it (the old modal code is replaced) — the close-order comparison above is from reading the `3d019d0` source, not a running baseline; (2) Lighthouse, contrast ratios, Vercel Analytics, `opengraph-image` and the untracking are R6c, not run here; (3) a real user's mouse click does not trigger the harness's explicit `focus()`, so the open-time scroll shift the harness causes is not necessarily user-visible.
 
+- **R6c: final polish before deploy (in progress) (2026-12-10):**
+  - **Step 3 — Vercel Analytics (`@vercel/analytics@2.0.1`).** `npm install @vercel/analytics`; the package's own `exports` map ships a `./next` entry (`./dist/next/index.mjs`, `declare function Analytics(props): null`), so the App Router import path is **`import { Analytics } from '@vercel/analytics/next'`**. The component is added exactly once, as the last child of `<body>` in `app/layout.tsx` (it renders `null` and injects only a hidden `<script>`, so it adds no DOM and no layout shift). **The code alone does NOT turn analytics on: Web Analytics must also be enabled for the project in the Vercel dashboard (Project → Analytics tab) before/after deploy, otherwise the script 404s.** (Full R6c log appended in Step 7.)
+
+
 ## Known Layout Risks (Step 3 Audit)
 - **All Previous Risks Resolved in Chunk 8:**
   - `JourneyScene.tsx`: Photo frame offset reduced on mobile with overflow clipping.

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import { displayFont, bodyFont, monoFont } from './fonts'
 import CursorSpotlight from '@/components/ui/CursorSpotlight'
@@ -81,6 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {/* Page content */}
           <MainShell>{children}</MainShell>
         </SmoothScrollProvider>
+        <Analytics />
       </body>
     </html>
   )
