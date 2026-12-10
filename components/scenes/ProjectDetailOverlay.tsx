@@ -88,7 +88,7 @@ function ProjectPreviewVideo({ project }: { project: Project }) {
       <h3 className="font-display text-2xl text-text-base">Project Preview</h3>
       <div className="relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-black">
         {error ? (
-          <p className="font-mono text-xs text-neutral-500">Preview unavailable</p>
+          <p className="font-mono text-xs text-neutral-400">Preview unavailable</p>
         ) : (
           <video
             key={project.id}
