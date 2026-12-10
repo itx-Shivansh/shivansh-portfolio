@@ -41,4 +41,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# root dev assets (kept on disk, not tracked)
+active-theory-example.mp4
+indiasignal_image.png
+obsidian_image.png
+
 .vercel

@@ -16,9 +16,10 @@ Personal portfolio site for Shivansh Raj, Software Engineer, AI Developer, and F
 | Animation | Motion 14 (`motion/react`) |
 | Smooth scroll | Lenis 1 |
 | State | Zustand 4 |
-| Fonts | Syne (display), Inter (body), JetBrains Mono (mono) — all via `next/font/google` |
+| Fonts | Instrument Serif (display), Inter (body), JetBrains Mono (mono) — all via `next/font/google` |
 | Language | TypeScript 5 |
 | Linting | ESLint + Prettier |
+| Analytics | Vercel Web Analytics (`@vercel/analytics`) |
 
 No WebGL or Three.js — the 3D canvas layer was removed in the redesign. All sections are plain HTML/CSS.
 
@@ -85,3 +86,5 @@ Create a `.env.local` file at the project root with the above variable to enable
 ## Deployment
 
 Deployed on Vercel. Push to `main` and Vercel picks it up automatically. The canonical URL (`SITE_URL`) is set in `app/layout.tsx` — update it there if the domain changes.
+
+**Analytics:** the `<Analytics />` component from `@vercel/analytics` is mounted in `app/layout.tsx` (imported from `@vercel/analytics/next`). The code alone is not enough — Web Analytics must also be **enabled for the project in the Vercel dashboard (Project → Analytics tab)**; otherwise the script 404s and no data is collected.
