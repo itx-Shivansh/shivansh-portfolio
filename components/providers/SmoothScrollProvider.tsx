@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from 'react'
 import Lenis from 'lenis'
-import { gsap, ScrollTrigger } from '@/lib/motion'
 import { useScrollStore } from '@/lib/scrollStore'
 import { SECTION_ORDER, SECTION_IDS, SectionId, LENIS_OPTIONS } from '@/lib/constants'
 
@@ -29,17 +28,14 @@ export default function SmoothScrollProvider({ children }: { children: React.Rea
     lenisRef.current = lenis
     setLenis(lenis)
 
-    // 2. Connect Lenis to GSAP Ticker
-    const updateRaf = (time: number) => {
-      lenis.raf(time * 1000)
-    }
+    // 2. Drive Lenis from its own requestAnimationFrame loop
+    let rafId = requestAnimationFrame(function raf(time: number) {
+      lenis.raf(time)
+      rafId = requestAnimationFrame(raf)
+    })
 
-    gsap.ticker.add(updateRaf)
-    gsap.ticker.lagSmoothing(0)
-
-    // 3. Connect Lenis scroll callback to GSAP ScrollTrigger & Zustand
+    // 3. Connect Lenis scroll callback to Zustand
     lenis.on('scroll', (e: { scroll: number; limit: number; progress: number }) => {
-      ScrollTrigger.update()
       setScrollY(e.scroll)
       setScrollProgress(Math.max(0, Math.min(1, e.progress)))
       if (e.scroll < 100) {
@@ -47,25 +43,7 @@ export default function SmoothScrollProvider({ children }: { children: React.Rea
       }
     })
 
-    // 4. Set up ScrollTrigger scrollerProxy
-    ScrollTrigger.scrollerProxy(document.body, {
-      scrollTop(value) {
-        if (arguments.length && value !== undefined) {
-          lenis.scrollTo(value, { immediate: true })
-        }
-        return lenis.scroll
-      },
-      getBoundingClientRect() {
-        return {
-          top: 0,
-          left: 0,
-          width: window.innerWidth,
-          height: window.innerHeight,
-        }
-      },
-    })
-
-    // 5. Active section detection via IntersectionObserver on right-column sections
+    // 4. Active section detection via IntersectionObserver on right-column sections
     let activeObserver: IntersectionObserver | null = null
 
     const setupObserver = () => {
@@ -105,21 +83,19 @@ export default function SmoothScrollProvider({ children }: { children: React.Rea
 
     const observerTimer = setTimeout(setupObserver, 100)
 
-    ScrollTrigger.refresh()
-
-    // 6. Debounced ScrollTrigger refresh on window resize & orientationchange (Category 3)
+    // 5. Debounced Lenis resize on window resize & orientationchange
     let resizeTimeout: NodeJS.Timeout | null = null
     const handleResizeOrOrientation = () => {
       if (resizeTimeout) clearTimeout(resizeTimeout)
       resizeTimeout = setTimeout(() => {
-        ScrollTrigger.refresh()
+        lenis.resize()
       }, 200)
     }
 
     window.addEventListener('resize', handleResizeOrOrientation)
     window.addEventListener('orientationchange', handleResizeOrOrientation)
 
-    // 7. Keypress listener for Debug HUD toggle (Backtick key `)
+    // 6. Keypress listener for Debug HUD toggle (Backtick key `)
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === '`' || e.key === '~') {
         setIsDebugOpen((prev) => !prev)
@@ -134,8 +110,9 @@ export default function SmoothScrollProvider({ children }: { children: React.Rea
       if (resizeTimeout) clearTimeout(resizeTimeout)
       window.removeEventListener('resize', handleResizeOrOrientation)
       window.removeEventListener('orientationchange', handleResizeOrOrientation)
-      gsap.ticker.remove(updateRaf)
+      cancelAnimationFrame(rafId)
       lenis.destroy()
+      lenisRef.current = null
       setLenis(null)
       window.removeEventListener('keydown', handleKeyDown)
     }
