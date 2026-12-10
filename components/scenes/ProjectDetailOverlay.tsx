@@ -19,6 +19,7 @@ const FOCUSABLE_SELECTOR =
 
 function ProjectPreviewVideo({ project }: { project: Project }) {
   const [error, setError] = useState(false)
+  const [playing, setPlaying] = useState(false)
   const videoRef = useRef<HTMLVideoElement>(null)
 
   const prefersReduced =
@@ -63,6 +64,25 @@ function ProjectPreviewVideo({ project }: { project: Project }) {
     setError(true)
   }
 
+  /** Single toggle used by the pause/play control below the video. */
+  const togglePlayback = () => {
+    const videoNode = videoRef.current
+    if (!videoNode) return
+
+    if (videoNode.paused) {
+      const playPromise = videoNode.play()
+      if (playPromise !== undefined) {
+        playPromise.catch((err) => {
+          if (err.name !== 'AbortError' && err.name !== 'NotAllowedError') {
+            console.warn('Video play warning:', err)
+          }
+        })
+      }
+    } else {
+      videoNode.pause()
+    }
+  }
+
   return (
     <div className="space-y-4">
       <h3 className="font-display text-2xl text-text-base">Project Preview</h3>
@@ -82,11 +102,26 @@ function ProjectPreviewVideo({ project }: { project: Project }) {
             tabIndex={-1}
             preload="metadata"
             aria-label={`Preview of ${project.title}`}
+            onPlay={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
             onError={handleVideoError}
             className="h-full w-full object-contain"
           />
         )}
       </div>
+
+      {!error && (
+        // Text toggle driven by the video's own play/pause events, so it stays
+        // correct when the user operates the native controls or when autoplay is
+        // off (reduced motion opens the dialog paused → "Play preview").
+        <button
+          type="button"
+          onClick={togglePlayback}
+          className="rounded-sm font-body text-[13px] text-text-muted-ed transition-colors hover:text-text-base focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent-gold"
+        >
+          {playing ? 'Pause preview' : 'Play preview'}
+        </button>
+      )}
     </div>
   )
 }
